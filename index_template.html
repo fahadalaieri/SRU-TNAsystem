@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبيان تحليل الاحتياج التدريبي | جامعة سليمان الراجحي</title>
+<style>
+:root {
+  --sru-purple: #501e8c;
+  --sru-purple-dark: #3a1464;
+  --sru-purple-light: #f0ebf8;
+  --sru-blue: #0a6eaa;
+  --sru-blue-light: #e6f3fa;
+  --sru-bg: #f7f5fb;
+  --sru-border: rgba(80,30,140,0.12);
+  --sru-text: #2a2a3a;
+  --sru-text-soft: #6a6a7a;
+  --sru-text-muted: #9090a0;
+  --sru-card-bg: #ffffff;
+  --sru-shadow-sm: 0 1px 2px rgba(80,30,140,0.04);
+  --sru-shadow-md: 0 2px 8px rgba(80,30,140,0.06);
+  --sru-shadow-lg: 0 4px 16px rgba(80,30,140,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: var(--sru-bg); color: var(--sru-text); min-height: 100vh; direction: rtl; }
+
+/* ===== الهيدر بطبقتين (يظهر في شاشة الاستبيان) ===== */
+.brand-header { background: var(--sru-card-bg); border-bottom: 1px solid var(--sru-border); }
+.brand-topbar { background: var(--sru-purple-dark); color: #fff; padding: 6px 24px; font-size: 12px; text-align: center; letter-spacing: 0.3px; }
+.brand-navbar { background: var(--sru-purple); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
+.brand-navbar img { height: 38px; width: auto; background: #fff; padding: 4px 10px; border-radius: 4px; }
+.brand-navbar-text { display: flex; flex-direction: column; }
+.brand-navbar-title { font-size: 15px; font-weight: 700; }
+.brand-navbar-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+/* ===== شاشة الدخول ===== */
+#screen-entry { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+.entry-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 0; max-width: 540px; width: 100%; box-shadow: var(--sru-shadow-md); overflow: hidden; }
+.entry-brand { background: var(--sru-purple-dark); color: #fff; padding: 8px 24px; font-size: 12px; text-align: center; letter-spacing: 0.3px; }
+.entry-brand-main { background: var(--sru-purple); padding: 22px 24px; text-align: center; }
+.entry-brand-main img { height: 56px; width: auto; background: #fff; padding: 6px 14px; border-radius: 4px; }
+.entry-body { padding: 36px 36px 32px; }
+.entry-title { font-size: 13px; color: var(--sru-purple); font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; text-align: center; }
+.entry-body h1 { font-size: 22px; font-weight: 700; color: var(--sru-text); margin-bottom: 10px; text-align: center; }
+.entry-body > p { font-size: 14px; color: var(--sru-text-soft); line-height: 1.8; margin-bottom: 24px; text-align: center; }
+#company-name-display { font-size: 18px; font-weight: 700; color: var(--sru-purple-dark); margin-bottom: 8px; min-height: 24px; text-align: center; }
+
+.input-group { margin-bottom: 14px; text-align: right; }
+.input-group label { display: block; font-size: 13px; color: var(--sru-text); margin-bottom: 6px; font-weight: 600; }
+.input-group select, .input-group input {
+  width: 100%; padding: 11px 14px; background: #fff; border: 1px solid var(--sru-border);
+  border-radius: 4px; color: var(--sru-text); font-size: 14px; font-family: inherit;
+  direction: rtl; appearance: none; cursor: pointer;
+}
+.input-group select:focus, .input-group input:focus { outline: none; border-color: var(--sru-purple); box-shadow: 0 0 0 3px rgba(80,30,140,0.08); }
+.btn-primary {
+  width: 100%; padding: 13px; background: var(--sru-purple);
+  color: #fff; border: none; border-radius: 4px; font-size: 15px; font-weight: 700;
+  cursor: pointer; margin-top: 8px; font-family: inherit; transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--sru-purple-dark); }
+.privacy-note { font-size: 12px; color: var(--sru-text-muted); margin-top: 16px; line-height: 1.7; text-align: center; }
+.trained-sub { margin-top: 10px; display: none; }
+
+/* ===== شاشة الاستبيان ===== */
+#screen-survey { display: none; min-height: 100vh; flex-direction: column; }
+
+.survey-topbar {
+  background: var(--sru-card-bg); border-bottom: 1px solid var(--sru-border);
+  padding: 14px 24px; position: sticky; top: 0; z-index: 100; box-shadow: var(--sru-shadow-sm);
+}
+.topbar-inner { max-width: 860px; margin: 0 auto; }
+.topbar-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+.topbar-logo { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--sru-text); font-weight: 600; }
+.topbar-logo img { height: 28px; width: auto; }
+.topbar-counter { font-size: 13px; color: var(--sru-text-soft); }
+.topbar-counter span { color: var(--sru-purple); font-weight: 700; }
+.steps-bar { display: flex; gap: 4px; }
+.step-seg { flex: 1; height: 4px; background: var(--sru-border); border-radius: 3px; transition: background 0.3s; }
+.step-seg.done { background: var(--sru-purple); }
+.step-seg.active { background: var(--sru-blue); }
+
+.survey-content { max-width: 860px; margin: 0 auto; width: 100%; padding: 32px 24px 120px; }
+
+.axis-header { margin-bottom: 24px; }
+.axis-label { font-size: 12px; color: var(--sru-purple); font-weight: 700; margin-bottom: 6px; letter-spacing: 0.5px; }
+.axis-title { font-size: 20px; font-weight: 700; color: var(--sru-text); margin-bottom: 4px; }
+.axis-sub { font-size: 13px; color: var(--sru-text-soft); }
+
+/* ===== جدول — desktop ===== */
+.likert-table { width: 100%; border-collapse: collapse; background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; overflow: hidden; box-shadow: var(--sru-shadow-sm); }
+.likert-table thead tr { background: var(--sru-purple-light); border-bottom: 1px solid var(--sru-border); }
+.likert-table thead th { padding: 12px 8px; font-size: 12px; color: var(--sru-purple-dark); font-weight: 700; text-align: center; }
+.likert-table thead th.q-col { text-align: right; padding-right: 22px; width: 48%; }
+.likert-table tbody tr { border-bottom: 1px solid var(--sru-border); transition: background 0.15s; }
+.likert-table tbody tr:last-child { border-bottom: none; }
+.likert-table tbody tr:hover { background: #faf8fd; }
+.likert-table tbody tr.answered { background: var(--sru-purple-light); }
+.likert-table tbody td { padding: 16px 8px; text-align: center; vertical-align: middle; }
+.likert-table tbody td.q-text { text-align: right; padding-right: 22px; padding-left: 14px; font-size: 14px; color: var(--sru-text); line-height: 1.6; }
+.q-num { color: var(--sru-purple); font-weight: 700; margin-left: 6px; }
+.q-en { font-size: 11px; color: var(--sru-text-muted); display: block; margin-top: 3px; font-style: italic; }
+
+.radio-circle { display: flex; align-items: center; justify-content: center; }
+.radio-circle input[type="radio"] { display: none; }
+.radio-circle label {
+  width: 32px; height: 32px; border: 2px solid #d4cce6; border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; background: #fff;
+}
+.radio-circle label:hover { border-color: var(--sru-purple); background: var(--sru-purple-light); }
+.radio-circle input:checked + label { background: var(--sru-purple); border-color: var(--sru-purple); }
+.radio-circle input:checked + label::after { content: ''; width: 11px; height: 11px; background: #fff; border-radius: 50%; }
+
+/* ===== بطاقات — mobile ===== */
+.mobile-cards { display: none; }
+.m-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 16px; margin-bottom: 10px; transition: border-color 0.2s; box-shadow: var(--sru-shadow-sm); }
+.m-card.answered { border-color: var(--sru-purple); }
+.m-q-text { font-size: 14px; color: var(--sru-text); line-height: 1.6; margin-bottom: 12px; }
+.m-q-en { font-size: 11px; color: var(--sru-text-muted); margin-bottom: 10px; font-style: italic; }
+.m-likert { display: flex; gap: 5px; }
+.m-opt { flex: 1; }
+.m-opt input[type="radio"] { display: none; }
+.m-opt label {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 3px; background: #fff; border: 1px solid var(--sru-border);
+  border-radius: 4px; cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.m-opt label .mn { font-size: 15px; font-weight: 700; color: var(--sru-text-soft); }
+.m-opt label .ml { font-size: 9px; color: var(--sru-text-muted); line-height: 1.3; white-space: pre-line; }
+.m-opt input:checked + label { background: var(--sru-purple-light); border-color: var(--sru-purple); }
+.m-opt input:checked + label .mn { color: var(--sru-purple); }
+.m-opt input:checked + label .ml { color: var(--sru-purple-dark); }
+.m-opt label:hover { border-color: var(--sru-purple); }
+
+/* ===== السؤال المفتوح ===== */
+.open-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 26px; margin-bottom: 20px; box-shadow: var(--sru-shadow-sm); }
+.open-card h3 { font-size: 16px; color: var(--sru-text); margin-bottom: 6px; line-height: 1.6; }
+.open-card p { font-size: 12px; color: var(--sru-text-muted); margin-bottom: 14px; }
+.open-card textarea {
+  width: 100%; background: #fff; border: 1px solid var(--sru-border); border-radius: 4px;
+  padding: 14px; color: var(--sru-text); font-size: 14px; font-family: inherit;
+  resize: vertical; min-height: 100px; direction: rtl; line-height: 1.7;
+}
+.open-card textarea:focus { outline: none; border-color: var(--sru-purple); box-shadow: 0 0 0 3px rgba(80,30,140,0.08); }
+
+/* ===== أزرار التنقل ===== */
+.nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--sru-card-bg); border-top: 1px solid var(--sru-border); padding: 14px 24px; z-index: 100; box-shadow: 0 -2px 8px rgba(80,30,140,0.05); }
+.nav-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+.btn-back { padding: 11px 22px; background: #fff; border: 1px solid var(--sru-purple); border-radius: 4px; color: var(--sru-purple); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; white-space: nowrap; }
+.btn-back:hover { background: var(--sru-purple-light); }
+.btn-next { flex: 1; padding: 12px; background: var(--sru-purple); color: #fff; border: none; border-radius: 4px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+.btn-next:hover { background: var(--sru-purple-dark); }
+.btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
+.validation-msg { color: #c0392b; font-size: 13px; text-align: center; margin-top: 8px; display: none; }
+
+/* ===== شاشات النهاية ===== */
+#screen-thanks, #screen-done { display: none; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; text-align: center; }
+.end-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 56px 44px; max-width: 480px; width: 100%; box-shadow: var(--sru-shadow-md); }
+.end-icon { font-size: 56px; margin-bottom: 20px; }
+.end-card h2 { font-size: 22px; color: var(--sru-purple); margin-bottom: 12px; }
+.end-card p { font-size: 14px; color: var(--sru-text-soft); line-height: 1.8; }
+
+@media (max-width: 640px) {
+  .likert-table { display: none; }
+  .mobile-cards { display: block; }
+  .entry-body { padding: 28px 22px; }
+  .entry-brand-main img { height: 48px; }
+  .survey-content { padding: 24px 14px 120px; }
+  .axis-title { font-size: 18px; }
+  .topbar-logo img { height: 24px; }
+  .topbar-logo span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div id="screen-entry">
+  <div class="entry-card">
+    <div class="entry-brand">جامعة سليمان الراجحي · إدارة التدريب والاستشارات</div>
+    <div class="entry-brand-main">
+      <img src="https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png" alt="جامعة سليمان الراجحي">
+    </div>
+    <div class="entry-body">
+      <div id="company-name-display"></div>
+      <div class="entry-title">استبيان تحليل الاحتياج التدريبي</div>
+      <p>يهدف هذا الاستبيان إلى تقييم كفاءاتك المهنية الحالية وتحديد احتياجاتك التدريبية. إجاباتك سرية ولن تُربط بهويتك الشخصية.</p>
+
+      <div class="input-group">
+        <label>القسم / الإدارة *</label>
+        <select id="demo-department"><option value="">— اختر القسم —</option></select>
+      </div>
+
+      <div class="input-group">
+        <label>المسمى الوظيفي *</label>
+        <select id="demo-job-title"><option value="">— اختر المسمى —</option></select>
+      </div>
+
+      <div class="input-group">
+        <label>المستوى الوظيفي *</label>
+        <select id="demo-job-level"><option value="">— اختر المستوى —</option></select>
+      </div>
+
+      <div class="input-group">
+        <label>سنوات الخبرة الكلية *</label>
+        <select id="demo-experience">
+          <option value="">— اختر —</option>
+          <option>أقل من سنة</option>
+          <option>١ – ٣ سنوات</option>
+          <option>٣ – ٥ سنوات</option>
+          <option>٥ – ١٠ سنوات</option>
+          <option>أكثر من ١٠ سنوات</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>هل حضرت برامج تدريبية خلال السنتين الماضيتين؟ *</label>
+        <select id="demo-trained" onchange="toggleTrainedSub(this.value)">
+          <option value="">— اختر —</option>
+          <option value="نعم">نعم</option>
+          <option value="لا">لا</option>
+        </select>
+        <div class="trained-sub" id="trained-sub">
+          <input type="text" id="demo-training-field" placeholder="في أي مجال؟ (اختياري)">
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="startSurvey()">بدء الاستبيان ←</button>
+      <div class="privacy-note">إجاباتك مجهولة تماماً — لا يتم تسجيل اسمك أو أي بيانات تعريفية شخصية.</div>
+    </div>
+  </div>
+</div>
+
+<!-- شاشة الاستبيان -->
+<div id="screen-survey">
+  <div class="survey-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-meta">
+        <div class="topbar-logo">
+          <img src="https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png" alt="جامعة سليمان الراجحي">
+          <span>تحليل الاحتياج التدريبي</span>
+        </div>
+        <div class="topbar-counter">السؤال <span id="step-label">1</span></div>
+      </div>
+      <div class="steps-bar" id="steps-bar"></div>
+    </div>
+  </div>
+  <div class="survey-content" id="survey-content"></div>
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← رجوع</button>
+      <div style="flex:1;flex-direction:column;display:flex;gap:6px">
+        <button class="btn-next" id="btn-next" onclick="goNext()">التالي ›</button>
+        <div class="validation-msg" id="validation-msg">يرجى الإجابة على جميع أسئلة هذا المحور قبل المتابعة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- شاشة الشكر -->
+<div id="screen-thanks" style="display:none;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;">
+  <div class="end-card">
+    <div class="end-icon">✅</div>
+    <h2>شكراً لمشاركتك</h2>
+    <p>تم استلام إجاباتك بنجاح. ستُستخدم مدخلاتك في بناء مسارات تدريبية مناسبة لك ولفريقك.</p>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';  // مثال: https://xxxxx.supabase.co
+const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';     // anon key فقط — لا تضع service_role هنا أبداً
+
+const LEVELS = ['موظف تنفيذي','مشرف / قائد فريق','مدير قسم / إدارة','قيادة عليا'];
+
+// المحاور وأسئلتها
+const AXES_DATA = [
+  {
+    id: 'communication', step: 0,
+    title: 'التواصل والتأثير',
+    en: 'Communication & Influence',
+    sub: 'قيّم كفاءتك في نقل الأفكار والتأثير في الآخرين',
+    levels: null,
+    questions: [
+      { n: 1, ar: 'أستطيع توصيل أفكاري ومعلوماتي بشكل واضح وموجز سواء كتابةً أو شفهياً', en: 'I communicate ideas clearly and concisely in writing and verbally' },
+      { n: 2, ar: 'أتعامل مع الحوارات الصعبة والخلافات المهنية باحترافية دون تصعيد', en: 'I handle difficult conversations constructively without escalation' },
+      { n: 3, ar: 'أستطيع تقديم أفكاري وإقناع الآخرين بها بأسلوب مبني على الحجج والبيانات', en: 'I present and persuade using evidence-based arguments' },
+      { n: 4, ar: 'أُصغي بفاعلية وأفهم وجهات نظر الآخرين قبل الرد أو اتخاذ موقف', en: 'I listen actively and understand perspectives before responding' }
+    ]
+  },
+  {
+    id: 'problem_solving', step: 1,
+    title: 'حل المشكلات واتخاذ القرار',
+    en: 'Problem Solving & Decision Making',
+    sub: 'قيّم كفاءتك في تحليل المواقف واتخاذ القرارات المدروسة',
+    levels: null,
+    questions: [
+      { n: 5, ar: 'أميّز بوضوح بين أعراض المشكلة وأسبابها الجذرية قبل اقتراح حلول', en: 'I distinguish between problem symptoms and root causes' },
+      { n: 6, ar: 'أبني قراراتي على بيانات وحقائق لا على التخمين أو الانطباع الشخصي فقط', en: 'I base decisions on data and facts rather than guesswork' },
+      { n: 7, ar: 'أقيّم البدائل والمخاطر قبل التنفيذ حتى في المواقف التي تتطلب قرارات سريعة', en: 'I evaluate alternatives and risks before acting' },
+      { n: 8, ar: 'أُراجع نتائج قراراتي السابقة وأستخلص منها دروساً لتحسين قراراتي المستقبلية', en: 'I review past decisions and extract lessons for improvement' }
+    ]
+  },
+  {
+    id: 'digital', step: 2,
+    title: 'الكفاءة الرقمية والتقنية',
+    en: 'Digital & Technology Literacy',
+    sub: 'قيّم كفاءتك في توظيف الأدوات الرقمية وتقنيات العمل الحديثة',
+    levels: null,
+    questions: [
+      { n: 9,  ar: 'أُوظّف أدوات التقنية والبرامج الرقمية في عملي اليومي بكفاءة دون حاجة متكررة للدعم الفني', en: 'I use digital tools efficiently without frequent technical support' },
+      { n: 10, ar: 'أستطيع تحليل البيانات وقراءة التقارير الرقمية واستخلاص رؤى منها لدعم قراراتي', en: 'I analyze data and extract insights from digital reports' },
+      { n: 11, ar: 'أتابع التطورات التقنية والرقمية ذات الصلة بمجال عملي وأسعى لتطبيقها', en: 'I keep up with relevant digital developments and seek to apply them' },
+      { n: 12, ar: 'أتعامل مع أمن المعلومات والخصوصية الرقمية بوعي كافٍ في ممارساتي اليومية', en: 'I handle information security with sufficient awareness daily' }
+    ]
+  },
+  {
+    id: 'execution', step: 3,
+    title: 'التنفيذ والمساءلة والمهارات الأساسية',
+    en: 'Execution, Accountability & Core Skills',
+    sub: 'قيّم انضباطك في التسليم والتزامك بمعايير العمل المهني',
+    levels: null,
+    questions: [
+      { n: 13, ar: 'أُنجز مهامي في الوقت المحدد وبالمستوى المطلوب من الجودة بشكل منتظم', en: 'I consistently complete tasks on time at the required quality level' },
+      { n: 14, ar: 'أُرتّب أولوياتي بفاعلية عند تعارض المهام أو ضغط العمل دون الحاجة لتوجيه مستمر', en: 'I effectively prioritize competing tasks under pressure' },
+      { n: 15, ar: 'أتحمل مسؤولية نتائج عملي — سواء كانت إيجابية أو سلبية — دون إلقاء اللوم على الظروف', en: 'I take ownership of my work outcomes without deflecting blame' },
+      { n: 16, ar: 'أُطبّق معايير الجودة والإجراءات المهنية المعتمدة في منظمتي باستمرار', en: 'I consistently apply organizational quality standards and procedures' }
+    ]
+  },
+  {
+    id: 'learning', step: 4,
+    title: 'التعلم والذكاء العاطفي',
+    en: 'Learning Agility & Emotional Intelligence',
+    sub: 'قيّم قدرتك على التكيف والتعلم المستمر وإدارة الذات',
+    levels: null,
+    questions: [
+      { n: 17, ar: 'أتكيّف بسرعة مع التغييرات والمستجدات في بيئة العمل دون مقاومة أو تراجع في الأداء', en: 'I adapt quickly to changes without resistance or performance decline' },
+      { n: 18, ar: 'أسعى باستمرار لتطوير نفسي مهنياً من خلال القراءة والتدريب وطلب التغذية الراجعة', en: 'I proactively develop myself through reading, training, and seeking feedback' },
+      { n: 19, ar: 'أُدير مشاعري وضغوط العمل بشكل يحافظ على علاقاتي المهنية وجودة أدائي', en: 'I manage emotions and stress preserving professional relationships' },
+      { n: 20, ar: 'أتعاون بفاعلية مع زملائي وأُسهم في بناء بيئة عمل إيجابية قائمة على الثقة والاحترام', en: 'I collaborate effectively and contribute to a positive work environment' }
+    ]
+  },
+  {
+    id: 'leadership', step: 5,
+    title: 'القيادة وتطوير الآخرين',
+    en: 'Leadership & People Development',
+    sub: 'قيّم قدرتك على توجيه فريقك وتطوير كفاءاته',
+    levels: [1,2,3],
+    questions: [
+      { n: 21, ar: 'أُفوّض المهام بوضوح وأتابع التنفيذ دون الوقوع في فخ المركزية المفرطة', en: 'I delegate clearly and follow up without excessive centralization' },
+      { n: 22, ar: 'أُقدّم تغذية راجعة بنّاءة ومنتظمة لأعضاء فريقي تساعدهم على التطور', en: 'I provide constructive and regular feedback that helps team members grow' },
+      { n: 23, ar: 'أستطيع قيادة التغيير وإدارة مقاومته بشكل يحافظ على تماسك الفريق وإنتاجيته', en: 'I lead change and manage resistance preserving team cohesion' }
+    ]
+  },
+  {
+    id: 'strategy', step: 6,
+    title: 'التفكير الاستراتيجي وفهم الأعمال',
+    en: 'Strategic Thinking & Business Acumen',
+    sub: 'قيّم قدرتك على ربط القرارات بالأهداف الاستراتيجية للمنظمة',
+    levels: [2,3],
+    questions: [
+      { n: 24, ar: 'أربط قرارات قسمي وإدارتي بالأهداف الاستراتيجية الكبرى للمنظمة بشكل واضح ومنتظم', en: 'I consistently connect my decisions to the organization\'s strategic objectives' },
+      { n: 25, ar: 'أفهم المشهد التنافسي والبيئة الخارجية لمنظمتي وأعكس هذا الفهم في قراراتي', en: 'I understand the competitive landscape and reflect it in my decisions' },
+      { n: 26, ar: 'أستطيع بناء حجج تجارية مقنعة لتخصيص الموارد وترتيب الأولويات المؤسسية', en: 'I build compelling business cases for resource allocation and prioritization' }
+    ]
+  }
+];
+
+const SHORT_LABELS = ['ضعيف\nجداً','ضعيف','متوسط','جيد','ممتاز'];
+
+let campaignData = null;
+let demographics = {};
+let savedAnswers = {};
+let currentStep = 0;
+let activeAxes = [];
+let totalSteps = 0;
+let jobLevelIndex = 0;
+
+function hide(id) { document.getElementById(id).style.display = 'none'; }
+function show(id, d) { document.getElementById(id).style.display = d || 'block'; }
+function setCookie(name,val,days){const d=new Date();d.setTime(d.getTime()+days*24*60*60*1000);document.cookie=name+'='+val+';expires='+d.toUTCString()+';path=/';}
+function getCookie(name){const v=document.cookie.match('(^|;)\s*'+name+'\s*=\s*([^;]+)');return v?v.pop():null;}
+
+function toggleTrainedSub(val) {
+  document.getElementById('trained-sub').style.display = val === 'نعم' ? 'block' : 'none';
+}
+
+// ===== تحميل بيانات الحملة =====
+async function loadCampaign() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  if (!code) { showErr('رابط الاستبيان غير صحيح. تأكد من الرابط وحاول مجدداً.'); return; }
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/tna_campaigns?access_code=eq.${encodeURIComponent(code)}&limit=1`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+    });
+    const data = await res.json();
+    if (!data.length) { showErr('لم يُعثر على هذه الحملة. تأكد من الرابط.'); return; }
+    campaignData = data[0];
+    if (!campaignData.is_active) { showErr('هذه الحملة مغلقة ولم تعد تقبل استجابات جديدة.'); return; }
+    if (getCookie('eox_tna_'+code)) { showErr('لقد أجبت على هذا الاستبيان مسبقاً. شكراً لمشاركتك.'); return; }
+
+    document.getElementById('company-name-display').textContent = campaignData.company_name;
+
+    // الأقسام
+    const deptSel = document.getElementById('demo-department');
+    (campaignData.departments||[]).forEach(d => {
+      const o = document.createElement('option'); o.value = d; o.textContent = d; deptSel.appendChild(o);
+    });
+
+    // المسميات
+    const titleSel = document.getElementById('demo-job-title');
+    (campaignData.job_titles||[]).forEach(t => {
+      const o = document.createElement('option'); o.value = t; o.textContent = t; titleSel.appendChild(o);
+    });
+
+    // المستويات
+    const levelSel = document.getElementById('demo-job-level');
+    (campaignData.job_levels||LEVELS).forEach(l => {
+      const o = document.createElement('option'); o.value = l; o.textContent = l; levelSel.appendChild(o);
+    });
+
+  } catch(e) { showErr('تعذّر الاتصال بالخادم. يرجى المحاولة مرة أخرى.'); }
+}
+
+function showErr(msg) {
+  document.getElementById('screen-entry').innerHTML =
+    `<div class="entry-card">
+      <div class="entry-brand">جامعة سليمان الراجحي · إدارة التدريب والاستشارات</div>
+      <div class="entry-brand-main"><img src="https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png" alt="جامعة سليمان الراجحي"></div>
+      <div class="entry-body">
+        <h2 style="color:#c0392b;margin-bottom:14px;text-align:center">تنبيه</h2>
+        <p style="font-size:14px;color:var(--sru-text-soft);line-height:1.8;text-align:center">${msg}</p>
+      </div>
+    </div>`;
+}
+
+// ===== بدء الاستبيان =====
+function startSurvey() {
+  const dept  = document.getElementById('demo-department').value;
+  const title = document.getElementById('demo-job-title').value;
+  const level = document.getElementById('demo-job-level').value;
+  const exp   = document.getElementById('demo-experience').value;
+  const trained = document.getElementById('demo-trained').value;
+
+  if (!dept || !title || !level || !exp || !trained) {
+    alert('يرجى اختيار جميع الحقول المطلوبة قبل البدء.');
+    return;
+  }
+
+  jobLevelIndex = LEVELS.indexOf(level);
+  demographics = {
+    department: dept,
+    job_title: title,
+    job_level: level,
+    years_experience: exp,
+    previously_trained: trained === 'نعم',
+    training_field: document.getElementById('demo-training-field').value || null
+  };
+
+  // تحديد المحاور النشطة حسب المستوى
+  activeAxes = AXES_DATA.filter(ax => {
+    if (!ax.levels) return true;
+    return ax.levels.includes(jobLevelIndex);
+  });
+
+  totalSteps = activeAxes.length + 1; // +1 للسؤال المفتوح
+
+  // بناء شريط التقدم
+  const bar = document.getElementById('steps-bar');
+  bar.innerHTML = '';
+  for (let i = 0; i < totalSteps; i++) {
+    const s = document.createElement('div'); s.className = 'step-seg'; s.id = `seg${i}`; bar.appendChild(s);
+  }
+
+  hide('screen-entry'); show('screen-survey', 'flex');
+  currentStep = 0; render(); window.scrollTo(0,0);
+}
+
+function updateBar() {
+  for (let i = 0; i < totalSteps; i++) {
+    const s = document.getElementById(`seg${i}`); if (!s) continue;
+    s.className = 'step-seg' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+  }
+  const isLast = currentStep === activeAxes.length;
+  document.getElementById('step-label').textContent = isLast ? '✓' : `${currentStep + 1} / ${activeAxes.length}`;
+}
+
+function render() {
+  updateBar();
+  const content = document.getElementById('survey-content');
+  content.innerHTML = '';
+  document.getElementById('validation-msg').style.display = 'none';
+  document.getElementById('btn-back').style.display = currentStep === 0 ? 'none' : 'block';
+  const nextBtn = document.getElementById('btn-next');
+
+  const isOpenStep = currentStep === activeAxes.length;
+
+  if (!isOpenStep) {
+    const ax = activeAxes[currentStep];
+    const isLast = currentStep === activeAxes.length - 1;
+    nextBtn.textContent = isLast ? 'التالي — الختام ›' : 'التالي ›';
+    nextBtn.style.background = '';
+
+    // جدول desktop
+    let html = `
+    <div class="axis-header">
+      <div class="axis-label">المحور ${currentStep + 1} من ${activeAxes.length} · ${ax.en}</div>
+      <div class="axis-title">${ax.title}</div>
+      <div class="axis-sub">${ax.sub}</div>
+    </div>
+    <table class="likert-table">
+      <thead><tr>
+        <th class="q-col">السؤال</th>
+        <th>1<br><span style="font-weight:400;color:var(--sru-text-muted);font-size:10px">ضعيف جداً</span></th>
+        <th>2<br><span style="font-weight:400;color:var(--sru-text-muted);font-size:10px">ضعيف</span></th>
+        <th>3<br><span style="font-weight:400;color:var(--sru-text-muted);font-size:10px">متوسط</span></th>
+        <th>4<br><span style="font-weight:400;color:var(--sru-text-muted);font-size:10px">جيد</span></th>
+        <th>5<br><span style="font-weight:400;color:var(--sru-text-muted);font-size:10px">ممتاز</span></th>
+      </tr></thead><tbody>`;
+
+    ax.questions.forEach((q, idx) => {
+      const key = `${ax.id}_${idx}`;
+      html += `<tr id="tr${key}">
+        <td class="q-text">
+          <span class="q-num">${idx + 1}.</span>${q.ar}
+          <span class="q-en">${q.en}</span>
+        </td>`;
+      for (let v = 1; v <= 5; v++) {
+        html += `<td><div class="radio-circle">
+          <input type="radio" name="d_${key}" id="d_${key}_${v}" value="${v}" onchange="onAns('${key}',${v})">
+          <label for="d_${key}_${v}"></label>
+        </div></td>`;
+      }
+      html += `</tr>`;
+    });
+    html += `</tbody></table>`;
+
+    // بطاقات mobile
+    html += `<div class="mobile-cards">`;
+    ax.questions.forEach((q, idx) => {
+      const key = `${ax.id}_${idx}`;
+      html += `<div class="m-card" id="mc${key}">
+        <div class="m-q-text"><span class="q-num">${idx + 1}.</span> ${q.ar}</div>
+        <div class="m-q-en">${q.en}</div>
+        <div class="m-likert">`;
+      for (let v = 1; v <= 5; v++) {
+        html += `<div class="m-opt">
+          <input type="radio" name="m_${key}" id="m_${key}_${v}" value="${v}" onchange="onAns('${key}',${v})">
+          <label for="m_${key}_${v}"><span class="mn">${v}</span><span class="ml">${SHORT_LABELS[v-1]}</span></label>
+        </div>`;
+      }
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+
+    content.innerHTML = html;
+
+    // استعادة الإجابات المحفوظة
+    ax.questions.forEach((q, idx) => {
+      const key = `${ax.id}_${idx}`;
+      if (savedAnswers[key]) restoreQ(key, savedAnswers[key]);
+    });
+
+  } else {
+    // السؤال المفتوح
+    nextBtn.textContent = 'إرسال الاستبيان ✓';
+    nextBtn.style.background = '#1a7a4e';
+    content.innerHTML = `
+      <div class="axis-header">
+        <div class="axis-label">الخطوة الأخيرة</div>
+        <div class="axis-title">تحديات الأداء المهني</div>
+        <div class="axis-sub">هذا السؤال اختياري — إجابتك تُثري التوصيات التدريبية</div>
+      </div>
+      <div class="open-card">
+        <h3>اذكر تحدياً مهنياً أو فجوة في الأداء تواجهها بشكل متكرر في عملك، وتعتقد أن التدريب المناسب يمكن أن يساعد في معالجتها</h3>
+        <p>لا يوجد حد أدنى أو أقصى للكلمات</p>
+        <textarea id="open-answer" placeholder="اكتب إجابتك هنا...">${savedAnswers['open'] || ''}</textarea>
+      </div>`;
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function onAns(key, val) {
+  savedAnswers[key] = String(val);
+  restoreQ(key, String(val));
+}
+
+function restoreQ(key, val) {
+  for (let v = 1; v <= 5; v++) {
+    const d = document.getElementById(`d_${key}_${v}`);
+    if (d) d.checked = (String(v) === val);
+    const m = document.getElementById(`m_${key}_${v}`);
+    if (m) m.checked = (String(v) === val);
+  }
+  const row = document.getElementById(`tr${key}`);
+  if (row) row.classList.add('answered');
+  const mc = document.getElementById(`mc${key}`);
+  if (mc) mc.classList.add('answered');
+}
+
+function goNext() {
+  const isOpenStep = currentStep === activeAxes.length;
+  if (!isOpenStep) {
+    const ax = activeAxes[currentStep];
+    const allAnswered = ax.questions.every((q, idx) => savedAnswers[`${ax.id}_${idx}`]);
+    if (!allAnswered) {
+      document.getElementById('validation-msg').style.display = 'block';
+      return;
+    }
+    currentStep++; render();
+  } else {
+    savedAnswers['open'] = document.getElementById('open-answer')?.value || '';
+    submitSurvey();
+  }
+}
+
+function goBack() { if (currentStep > 0) { currentStep--; render(); } }
+
+// ===== إرسال الاستبيان =====
+async function submitSurvey() {
+  const btn = document.getElementById('btn-next');
+  btn.disabled = true; btn.textContent = 'جاري الإرسال...';
+
+  try {
+    // إنشاء استجابة
+    const respPayload = {
+      campaign_id: campaignData.id,
+      department: demographics.department,
+      job_title: demographics.job_title,
+      job_level: demographics.job_level,
+      years_experience: demographics.years_experience,
+      previously_trained: demographics.previously_trained,
+      training_field: demographics.training_field,
+      open_answer: savedAnswers['open'] || null
+    };
+
+    const respRes = await fetch(`${SUPABASE_URL}/rest/v1/tna_responses`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify(respPayload)
+    });
+
+    if (!respRes.ok && respRes.status !== 201) throw new Error('response insert failed');
+    const respData = await respRes.json();
+    const responseId = respData[0].id;
+
+    // حفظ الإجابات
+    const answersPayload = [];
+    activeAxes.forEach(ax => {
+      ax.questions.forEach((q, idx) => {
+        const key = `${ax.id}_${idx}`;
+        const score = parseInt(savedAnswers[key]);
+        if (score) {
+          answersPayload.push({
+            campaign_id: campaignData.id,
+            response_id: responseId,
+            question_number: q.n,
+            axis: ax.id,
+            score: score
+          });
+        }
+      });
+    });
+
+    if (answersPayload.length) {
+      await fetch(`${SUPABASE_URL}/rest/v1/tna_answers`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(answersPayload)
+      });
+    }
+
+    setCookie('eox_tna_'+campaignData.access_code,'1',365); hide('screen-survey'); show('screen-thanks', 'flex'); window.scrollTo(0,0);
+
+  } catch(e) {
+    btn.disabled = false; btn.textContent = 'إرسال الاستبيان ✓';
+    alert('حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.');
+  }
+}
+
+window.addEventListener('DOMContentLoaded', loadCampaign);
+</script>
+</body>
+</html>

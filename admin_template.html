@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — تحليل الاحتياج التدريبي | جامعة سليمان الراجحي</title>
+<style>
+:root {
+  --sru-purple: #501e8c;
+  --sru-purple-dark: #3a1464;
+  --sru-purple-light: #f0ebf8;
+  --sru-blue: #0a6eaa;
+  --sru-blue-light: #e6f3fa;
+  --sru-bg: #f7f5fb;
+  --sru-border: rgba(80,30,140,0.12);
+  --sru-text: #2a2a3a;
+  --sru-text-soft: #6a6a7a;
+  --sru-text-muted: #9090a0;
+  --sru-card-bg: #ffffff;
+  --sru-shadow-sm: 0 1px 2px rgba(80,30,140,0.04);
+  --sru-shadow-md: 0 2px 8px rgba(80,30,140,0.06);
+  --sru-shadow-lg: 0 4px 16px rgba(80,30,140,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: var(--sru-bg); color: var(--sru-text); min-height: 100vh; direction: rtl; }
+
+/* ===== شاشة تسجيل الدخول ===== */
+#screen-login { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+.login-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 0; max-width: 440px; width: 100%; text-align: center; box-shadow: var(--sru-shadow-md); overflow: hidden; }
+.login-brand { background: var(--sru-purple-dark); color: #fff; padding: 8px 24px; font-size: 12px; letter-spacing: 0.3px; }
+.login-brand-main { background: var(--sru-purple); padding: 22px 24px; }
+.login-brand-main img { height: 56px; width: auto; background: #fff; padding: 6px 14px; border-radius: 4px; }
+.login-body { padding: 36px 36px 32px; }
+.login-body h1 { font-size: 22px; font-weight: 700; color: var(--sru-text); margin-bottom: 6px; }
+.login-body > p { font-size: 13px; color: var(--sru-text-soft); margin-bottom: 28px; }
+.login-body input { width: 100%; padding: 12px 16px; background: #fff; border: 1px solid var(--sru-border); border-radius: 4px; color: var(--sru-text); font-size: 15px; font-family: inherit; text-align: center; margin-bottom: 14px; direction: ltr; }
+.login-body input:focus { outline: none; border-color: var(--sru-purple); box-shadow: 0 0 0 3px rgba(80,30,140,0.08); }
+.login-err { color: #c0392b; font-size: 13px; margin-bottom: 12px; display: none; }
+.btn-primary { width: 100%; padding: 13px; background: var(--sru-purple); color: #fff; border: none; border-radius: 4px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+.btn-primary:hover { background: var(--sru-purple-dark); }
+
+/* ===== لوحة التحكم — الهيدر ===== */
+#screen-dashboard { display: none; }
+.brand-topbar { background: var(--sru-purple-dark); color: #fff; padding: 6px 32px; font-size: 12px; letter-spacing: 0.3px; }
+.brand-topbar-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.topbar { background: var(--sru-purple); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; }
+.topbar-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.topbar-left img { height: 38px; width: auto; background: #fff; padding: 4px 10px; border-radius: 4px; }
+.topbar-brand { font-size: 15px; font-weight: 700; color: #fff; }
+.topbar-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
+.btn-logout { padding: 8px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; color: #fff; font-size: 13px; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+.btn-logout:hover { background: rgba(255,255,255,0.2); }
+
+.main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 28px; background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 5px; width: fit-content; box-shadow: var(--sru-shadow-sm); }
+.tab { padding: 10px 24px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--sru-text-soft); border: none; background: transparent; font-family: inherit; transition: all 0.2s; }
+.tab.active { background: var(--sru-purple); color: #fff; }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.section-title { font-size: 18px; font-weight: 700; color: var(--sru-text); }
+.btn-sm { padding: 10px 20px; background: var(--sru-purple); color: #fff; border: none; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+.btn-sm:hover { background: var(--sru-purple-dark); }
+
+/* ===== بطاقات الحملات ===== */
+.campaigns-grid { display: grid; gap: 16px; }
+.campaign-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 22px; box-shadow: var(--sru-shadow-sm); transition: box-shadow 0.2s; }
+.campaign-card:hover { box-shadow: var(--sru-shadow-md); }
+.c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.c-name { font-size: 16px; font-weight: 700; color: var(--sru-text); margin-bottom: 4px; }
+.c-company { font-size: 13px; color: var(--sru-text-soft); margin-bottom: 6px; }
+.c-meta { font-size: 12px; color: var(--sru-text-muted); }
+.c-meta span { color: var(--sru-text-soft); margin-left: 14px; }
+.c-badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.c-badge.active { background: #e6f7ee; color: #1a7a4e; border: 1px solid #b4e3c8; }
+.c-badge.closed { background: #fae6e6; color: #a02020; border: 1px solid #e9b8b8; }
+.c-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.btn-icon { padding: 8px 14px; background: #fff; border: 1px solid var(--sru-purple); border-radius: 4px; color: var(--sru-purple); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.2s; }
+.btn-icon:hover { background: var(--sru-purple-light); }
+.btn-danger { border-color: #c0392b !important; color: #c0392b !important; }
+.btn-danger:hover { background: #fae6e6 !important; }
+.survey-link-box { background: var(--sru-purple-light); border: 1px solid var(--sru-border); border-radius: 4px; padding: 10px 14px; font-size: 12px; color: var(--sru-purple-dark); direction: ltr; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 10px; word-break: break-all; margin-top: 10px; }
+.btn-copy { padding: 5px 12px; background: var(--sru-purple); border: 1px solid var(--sru-purple); border-radius: 4px; color: #fff; font-size: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.2s; }
+.btn-copy:hover { background: var(--sru-purple-dark); }
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--sru-text-muted); background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; box-shadow: var(--sru-shadow-sm); }
+.empty-state p { margin-top: 12px; font-size: 14px; }
+
+/* ===== Modal ===== */
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(58,20,100,0.55); z-index: 200; align-items: center; justify-content: center; padding: 24px; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 32px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--sru-shadow-lg); }
+.modal h2 { font-size: 18px; font-weight: 700; color: var(--sru-text); margin-bottom: 6px; }
+.modal-sub { font-size: 13px; color: var(--sru-text-soft); margin-bottom: 28px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; color: var(--sru-text); margin-bottom: 8px; font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 11px 14px; background: #fff; border: 1px solid var(--sru-border);
+  border-radius: 4px; color: var(--sru-text); font-size: 14px; font-family: inherit;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--sru-purple); box-shadow: 0 0 0 3px rgba(80,30,140,0.08); }
+.form-group select option { background: #fff; }
+.form-group small { font-size: 12px; color: var(--sru-text-muted); margin-top: 6px; display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 28px; }
+.btn-cancel { flex: 1; padding: 11px; background: #fff; border: 1px solid var(--sru-border); border-radius: 4px; color: var(--sru-text-soft); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.btn-cancel:hover { background: var(--sru-bg); }
+.btn-save { flex: 2; padding: 11px; background: var(--sru-purple); color: #fff; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+.btn-save:hover { background: var(--sru-purple-dark); }
+.btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-err { color: #c0392b; font-size: 13px; margin-top: 12px; display: none; }
+
+/* تاغات الأقسام والمسميات */
+.tags-wrap { min-height: 44px; background: #fff; border: 1px solid var(--sru-border); border-radius: 4px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; cursor: text; }
+.tags-wrap:focus-within { border-color: var(--sru-purple); box-shadow: 0 0 0 3px rgba(80,30,140,0.08); }
+.tag { background: var(--sru-purple-light); border: 1px solid var(--sru-border); border-radius: 4px; padding: 3px 10px 3px 6px; font-size: 12px; color: var(--sru-purple-dark); display: flex; align-items: center; gap: 4px; font-weight: 600; }
+.tag-x { cursor: pointer; color: var(--sru-text-soft); font-size: 14px; line-height: 1; }
+.tag-x:hover { color: #c0392b; }
+.tag-input { background: transparent; border: none; outline: none; color: var(--sru-text); font-size: 14px; font-family: inherit; min-width: 120px; flex: 1; }
+
+/* ===== تبويب النتائج ===== */
+#tab-results { display: none; }
+.select-wrap { margin-bottom: 24px; }
+.select-wrap select { padding: 11px 16px; background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; color: var(--sru-text); font-size: 14px; font-family: inherit; min-width: 300px; cursor: pointer; box-shadow: var(--sru-shadow-sm); }
+.select-wrap select:focus { outline: none; border-color: var(--sru-purple); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.stat-card { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 20px; text-align: center; box-shadow: var(--sru-shadow-sm); }
+.stat-num { font-size: 28px; font-weight: 700; color: var(--sru-purple); margin-bottom: 4px; }
+.stat-lbl { font-size: 12px; color: var(--sru-text-soft); }
+
+.box { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 22px; margin-bottom: 16px; box-shadow: var(--sru-shadow-sm); }
+.box-title { font-size: 15px; font-weight: 700; color: var(--sru-text); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--sru-border); }
+
+.axis-row { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--sru-border); }
+.axis-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.axis-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.axis-name { font-size: 14px; color: var(--sru-text); font-weight: 600; }
+.axis-score { font-size: 15px; font-weight: 700; }
+.prog-bg { background: #ece6f5; border-radius: 4px; height: 7px; overflow: hidden; margin-top: 8px; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.gap-badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.gap-critical { background: #fae6e6; color: #a02020; border: 1px solid #e9b8b8; }
+.gap-medium { background: #fff3e0; color: #b36b00; border: 1px solid #ffd9a0; }
+.gap-light { background: #eaf6df; color: #4a7a1f; border: 1px solid #c8e6a8; }
+.gap-none { background: #e6f7ee; color: #1a7a4e; border: 1px solid #b4e3c8; }
+
+.level-breakdown { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.level-cell { background: var(--sru-bg); border: 1px solid var(--sru-border); border-radius: 4px; padding: 10px 12px; }
+.level-cell-name { font-size: 11px; color: var(--sru-text-soft); margin-bottom: 4px; }
+.level-cell-score { font-size: 14px; font-weight: 700; }
+
+.dept-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.dept-name { width: 140px; font-size: 13px; color: var(--sru-text); flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.dept-bar-wrap { flex: 1; }
+.dept-score { width: 38px; font-size: 13px; font-weight: 700; flex-shrink: 0; text-align: left; }
+
+/* AI Report */
+.ai-btn { width: 100%; padding: 14px; background: var(--sru-purple); border: none; border-radius: 4px; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: 16px; transition: background 0.2s; box-shadow: var(--sru-shadow-sm); }
+.ai-btn:hover { background: var(--sru-purple-dark); }
+.ai-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ai-box { background: var(--sru-card-bg); border: 1px solid var(--sru-border); border-radius: 4px; overflow: hidden; margin-bottom: 24px; display: none; box-shadow: var(--sru-shadow-sm); }
+.ai-tabs { display: flex; border-bottom: 1px solid var(--sru-border); overflow-x: auto; background: var(--sru-purple-light); }
+.ai-tab { padding: 12px 20px; font-size: 13px; font-weight: 600; color: var(--sru-text-soft); cursor: pointer; border: none; background: transparent; font-family: inherit; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.ai-tab.active { color: var(--sru-purple); border-bottom-color: var(--sru-purple); background: var(--sru-card-bg); }
+.ai-panel { display: none; padding: 24px; }
+.ai-panel.active { display: block; }
+.ai-panel h3 { font-size: 16px; color: var(--sru-purple); margin-bottom: 12px; margin-top: 20px; font-weight: 700; }
+.ai-panel h3:first-child { margin-top: 0; }
+.ai-panel h4 { font-size: 14px; color: var(--sru-purple-dark); margin-bottom: 8px; margin-top: 14px; font-weight: 700; }
+.ai-panel p { font-size: 14px; color: var(--sru-text); line-height: 1.8; margin-bottom: 10px; }
+.ai-panel ul { margin: 8px 0 12px 0; padding-right: 20px; }
+.ai-panel li { font-size: 14px; color: var(--sru-text); line-height: 1.7; margin-bottom: 4px; }
+.ai-loading { color: var(--sru-text-muted); font-size: 14px; padding: 20px 0; text-align: center; }
+.ai-copy-btn { float: left; padding: 5px 14px; background: var(--sru-purple); border: 1px solid var(--sru-purple); border-radius: 4px; color: #fff; font-size: 12px; cursor: pointer; font-family: inherit; margin: 8px 16px 0 16px; transition: background 0.2s; }
+.ai-copy-btn:hover { background: var(--sru-purple-dark); }
+
+.final-report-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+  background: linear-gradient(135deg, var(--sru-purple) 0%, var(--sru-purple-dark) 100%);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  text-align: right;
+  box-shadow: 0 3px 12px rgba(80,30,140,0.18);
+  transition: all 0.25s ease;
+}
+.final-report-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(80,30,140,0.28);
+}
+.final-report-btn:active {
+  transform: translateY(0);
+}
+.final-report-btn .frb-icon {
+  font-size: 36px;
+  line-height: 1;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.15);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.final-report-btn .frb-text {
+  flex: 1;
+}
+.final-report-btn .frb-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.2px;
+}
+.final-report-btn .frb-sub {
+  font-size: 12px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+.final-report-btn .frb-arrow {
+  font-size: 24px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.final-report-btn:hover .frb-arrow {
+  opacity: 1;
+  transform: translateX(-4px);
+}
+
+.exec-box { background: linear-gradient(135deg, var(--sru-purple-light), var(--sru-blue-light)); border: 1px solid var(--sru-border); border-radius: 4px; padding: 22px 26px; margin-bottom: 20px; }
+.exec-lbl { font-size: 11px; color: var(--sru-purple); font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+.exec-txt { font-size: 14px; color: var(--sru-text); line-height: 1.9; }
+
+.feedback-item { background: var(--sru-bg); border-radius: 4px; padding: 12px 16px; margin-bottom: 10px; font-size: 14px; color: var(--sru-text); line-height: 1.7; border-right: 3px solid var(--sru-purple); }
+
+/* ===== تحسينات عرض التقرير الذكي ===== */
+.ai-panel h3 {
+  position: relative;
+  padding-right: 14px;
+  border-right: 4px solid var(--sru-purple);
+  background: linear-gradient(90deg, var(--sru-purple-light) 0%, transparent 100%);
+  padding: 10px 16px 10px 10px;
+  border-radius: 4px;
+  margin: 18px 0 12px;
+}
+.ai-panel h4 {
+  color: var(--sru-purple-dark);
+  background: var(--sru-bg);
+  padding: 8px 14px;
+  border-radius: 4px;
+  margin: 14px 0 8px;
+  font-weight: 700;
+  border-right: 3px solid var(--sru-blue);
+}
+
+/* العنوان المرقّم */
+.ai-numbered-h3 {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, var(--sru-purple-light) 0%, transparent 100%) !important;
+  border-right: 4px solid var(--sru-purple) !important;
+}
+.ai-h3-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  background: var(--sru-purple);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+.ai-h3-text { flex: 1; }
+
+.ai-numbered-h4 {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.ai-h4-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background: var(--sru-blue);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  padding: 0 6px;
+}
+
+/* القوائم المحسّنة - تحويل li إلى بطاقات */
+.ai-enhanced-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 12px 0 !important;
+}
+.ai-enhanced-list li {
+  background: #fff;
+  border: 1px solid var(--sru-border);
+  border-right: 3px solid var(--sru-purple);
+  border-radius: 4px;
+  padding: 12px 16px !important;
+  margin-bottom: 10px !important;
+  list-style: none !important;
+  position: relative;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(80,30,140,0.04);
+}
+.ai-enhanced-list li:hover {
+  box-shadow: 0 2px 8px rgba(80,30,140,0.10);
+  border-right-color: var(--sru-blue);
+}
+.ai-enhanced-list li::before { display: none !important; }
+
+/* الشارات (Chips) */
+.ai-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin: 0 2px;
+  white-space: nowrap;
+}
+.ai-chip-critical { background: #fae6e6; color: #a02020; border: 1px solid #e9b8b8; }
+.ai-chip-medium { background: #fff3e0; color: #b36b00; border: 1px solid #ffd9a0; }
+.ai-chip-light { background: #eaf6df; color: #4a7a1f; border: 1px solid #c8e6a8; }
+.ai-chip-none { background: #e6f7ee; color: #1a7a4e; border: 1px solid #b4e3c8; }
+
+.ai-chip-urgent { background: #fae6e6; color: #a02020; border: 1px solid #e9b8b8; }
+.ai-chip-recommended { background: #fff8d9; color: #806000; border: 1px solid #f0e090; }
+.ai-chip-optional { background: #ecedef; color: #5a5a6a; border: 1px solid #d0d0d8; }
+
+.ai-score-badge {
+  display: inline-block;
+  background: var(--sru-purple-light);
+  color: var(--sru-purple);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin: 0 2px;
+  font-weight: 600;
+  border: 1px solid var(--sru-border);
+}
+.ai-score-badge strong { color: var(--sru-purple-dark); font-size: 13px; }
+
+.ai-level-chip {
+  display: inline-block;
+  background: var(--sru-blue-light);
+  color: var(--sru-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 2px;
+  border: 1px solid rgba(10,110,170,0.2);
+}
+.ai-duration-chip {
+  display: inline-block;
+  background: #fff8d9;
+  color: #806000;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 2px;
+  border: 1px solid #f0e090;
+}
+.ai-mode-chip {
+  display: inline-block;
+  background: var(--sru-purple-light);
+  color: var(--sru-purple);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 2px;
+  border: 1px solid rgba(80,30,140,0.18);
+}
+
+/* صندوق الهدف داخل li */
+.ai-objective {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--sru-bg);
+  border-right: 2px solid var(--sru-blue);
+  border-radius: 3px;
+  font-size: 13px;
+  color: var(--sru-text);
+  line-height: 1.7;
+}
+.ai-objective-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sru-blue);
+  background: var(--sru-blue-light);
+  padding: 1px 8px;
+  border-radius: 10px;
+  margin-left: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* ملاحظات */
+.ai-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff8d9;
+  border: 1px solid #f0e090;
+  border-right: 4px solid #b36b00;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ai-note-icon { font-size: 18px; flex-shrink: 0; }
+
+/* فقرات أنيقة */
+.ai-panel p {
+  text-align: justify;
+  line-height: 1.85;
+}
+
+/* الملخص التنفيذي - تحسين خفيف */
+.exec-txt p {
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 10px;
+}
+.exec-txt strong {
+  color: var(--sru-purple);
+  background: rgba(255,255,255,0.5);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 14px 16px; }
+  .brand-topbar { padding: 6px 16px; }
+  .main { padding: 20px 14px 60px; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal { padding: 24px 18px; }
+  .c-top { flex-direction: column; }
+  .topbar-left img { height: 32px; }
+  .topbar-brand { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="screen-login">
+  <div class="login-card">
+    <div class="login-brand">جامعة سليمان الراجحي · إدارة التدريب والاستشارات</div>
+    <div class="login-brand-main">
+      <img src="https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png" alt="جامعة سليمان الراجحي">
+    </div>
+    <div class="login-body">
+      <h1>تحليل الاحتياج التدريبي</h1>
+      <p>لوحة إدارة الحملات والنتائج</p>
+      <div class="login-err" id="login-err">كلمة المرور غير صحيحة</div>
+      <input type="password" id="pw-input" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="btn-primary" onclick="doLogin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- لوحة التحكم -->
+<div id="screen-dashboard">
+  <div class="brand-topbar">
+    <div class="brand-topbar-inner">
+      <span>جامعة سليمان الراجحي · إدارة التدريب والاستشارات</span>
+      <span></span>
+    </div>
+  </div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <img src="https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png" alt="جامعة سليمان الراجحي">
+        <div>
+          <div class="topbar-brand">تحليل الاحتياج التدريبي</div>
+          <div class="topbar-sub">لوحة إدارة الحملات والنتائج</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="tabs">
+      <button class="tab active" id="tab-btn-camps" onclick="switchTab('camps')">الحملات</button>
+      <button class="tab" id="tab-btn-results" onclick="switchTab('results')">النتائج والتقارير</button>
+    </div>
+
+    <!-- تبويب الحملات -->
+    <div id="tab-camps">
+      <div class="section-header">
+        <div class="section-title">الحملات</div>
+        <button class="btn-sm" onclick="openModal()">+ حملة جديدة</button>
+      </div>
+      <div class="campaigns-grid" id="camps-list">
+        <div class="empty-state">
+          <div style="font-size:36px">📋</div>
+          <p>جاري التحميل...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويب النتائج -->
+    <div id="tab-results" style="display:none">
+      <div class="section-header">
+        <div class="section-title">النتائج والتقارير</div>
+      </div>
+      <div class="select-wrap">
+        <select id="result-select" onchange="loadResults(this.value)">
+          <option value="">— اختر حملة —</option>
+        </select>
+      </div>
+      <div id="results-area"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal إنشاء حملة -->
+<div class="modal-bg" id="modal-new">
+  <div class="modal">
+    <h2 id="modal-title">إنشاء حملة جديدة</h2>
+    <div class="modal-sub" id="modal-sub">بيانات الجهة الموجّه إليها الاستبيان</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>اسم الجهة / الإدارة *</label>
+        <input type="text" id="f-company" placeholder="مثال: عمادة شؤون الموظفين">
+      </div>
+      <div class="form-group">
+        <label>اسم الحملة *</label>
+        <input type="text" id="f-name" placeholder="مثال: حملة Q1 2025">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>رمز الوصول *</label>
+        <input type="text" id="f-code" placeholder="مثال: HR2025" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase()">
+        <small>أحرف إنجليزية وأرقام فقط — يُستخدم في رابط الاستبيان</small>
+      </div>
+      <div class="form-group">
+        <label>إجمالي عدد الموظفين *</label>
+        <input type="number" id="f-total" placeholder="مثال: 120" min="1">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>القطاع *</label>
+        <select id="f-sector">
+          <option value="">— اختر القطاع —</option>
+          <option>حكومي وقطاع عام</option>
+          <option>تعليم وتدريب</option>
+          <option>صحة وطب</option>
+          <option>مالي ومصرفي</option>
+          <option>تقنية المعلومات</option>
+          <option>تجزئة وتوزيع</option>
+          <option>صناعة وتصنيع</option>
+          <option>عقارات وإنشاءات</option>
+          <option>إعلام واتصالات</option>
+          <option>استشارات وخدمات مهنية</option>
+          <option>ضيافة وسياحة</option>
+          <option>نفط وطاقة</option>
+          <option>نقل ولوجستيات</option>
+          <option>منظمات غير ربحية</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>الهدف الرئيسي من الحملة *</label>
+        <select id="f-goal">
+          <option value="">— اختر الهدف —</option>
+          <option>تطوير القيادة</option>
+          <option>رفع الكفاءة التشغيلية</option>
+          <option>التحول الرقمي</option>
+          <option>تحسين خدمة العملاء</option>
+          <option>بناء الخطة التدريبية السنوية</option>
+          <option>تأهيل موظفين جدد</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>الأقسام / الإدارات *</label>
+      <div class="tags-wrap" id="dept-tags-wrap" onclick="document.getElementById('dept-input').focus()">
+        <input type="text" class="tag-input" id="dept-input" placeholder="اكتب اسم القسم ثم اضغط Enter أو فاصلة" onkeydown="handleTagInput(event,'dept')">
+      </div>
+      <small>أضف الأقسام الموجودة في الجهة</small>
+    </div>
+
+    <div class="form-group">
+      <label>المسميات الوظيفية *</label>
+      <div class="tags-wrap" id="title-tags-wrap" onclick="document.getElementById('title-input').focus()">
+        <input type="text" class="tag-input" id="title-input" placeholder="اكتب المسمى ثم اضغط Enter أو فاصلة" onkeydown="handleTagInput(event,'title')">
+      </div>
+      <small>أضف المسميات الوظيفية الموجودة في الجهة</small>
+    </div>
+
+    <div class="form-group">
+      <label>المستويات الوظيفية</label>
+      <div style="background:#fff;border:1px solid var(--sru-border);border-radius:4px;padding:14px 16px;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" checked disabled style="accent-color:var(--sru-purple)"> موظف تنفيذي
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" checked disabled style="accent-color:var(--sru-purple)"> مشرف / قائد فريق
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" checked disabled style="accent-color:var(--sru-purple)"> مدير قسم / إدارة
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" checked disabled style="accent-color:var(--sru-purple)"> قيادة عليا
+          </label>
+        </div>
+        <small style="margin-top:10px;">المستويات ثابتة ومحددة مسبقاً لضمان دقة التحليل</small>
+      </div>
+    </div>
+
+    <div class="form-err" id="form-err">يرجى تعبئة جميع الحقول المطلوبة</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+      <button class="btn-save" id="btn-save" onclick="saveCampaign()">حفظ وإنشاء الرابط</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ============================================================ */
+/* تنسيق وثيقة التقرير — للشاشة وللطباعة                      */
+/* ============================================================ */
+
+.pdf-doc {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  direction: rtl;
+  color: #2a2a3a;
+  background: #fff;
+  width: 297mm;
+  font-size: 11pt;
+  line-height: 1.7;
+}
+
+.pdf-page {
+  width: 297mm;
+  min-height: 167mm;
+  padding: 18mm 22mm;
+  background: #fff;
+  page-break-after: always;
+  page-break-inside: auto;
+  position: relative;
+  box-sizing: border-box;
+}
+.pdf-page:last-child { page-break-after: auto; }
+
+/* رأس وتذييل الصفحة */
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #501e8c;
+  margin-bottom: 18px;
+}
+.pdf-header-right { display: flex; align-items: center; gap: 10px; }
+.pdf-header img { height: 32px; width: auto; }
+.pdf-header-title { font-size: 11pt; font-weight: 700; color: #501e8c; }
+.pdf-header-sub { font-size: 8pt; color: #6a6a7a; }
+.pdf-header-left { font-size: 9pt; color: #6a6a7a; text-align: left; }
+
+.pdf-footer {
+  position: absolute;
+  bottom: 12mm;
+  left: 22mm;
+  right: 22mm;
+  border-top: 1px solid #d4cce6;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  color: #9090a0;
+}
+
+/* ===== صفحة الغلاف ===== */
+.pdf-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #501e8c 0%, #3a1464 100%);
+  color: #fff;
+  padding: 35mm 22mm;
+  page-break-after: always;
+}
+.pdf-cover-top { width: 100%; }
+.pdf-cover-logo {
+  background: #fff;
+  padding: 14px 28px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+.pdf-cover-logo img { height: 70px; width: auto; }
+.pdf-cover-org { font-size: 18pt; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.3px; }
+.pdf-cover-dept { font-size: 12pt; opacity: 0.9; margin-bottom: 0; }
+.pdf-cover-mid {
+  width: 100%;
+  padding: 30px 0;
+}
+.pdf-cover-line { width: 80px; height: 3px; background: #fff; margin: 20px auto; opacity: 0.6; }
+.pdf-cover-title { font-size: 28pt; font-weight: 700; margin-bottom: 14px; line-height: 1.4; }
+.pdf-cover-subtitle { font-size: 14pt; opacity: 0.9; }
+.pdf-cover-bottom {
+  width: 100%;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 18px;
+  font-size: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+.pdf-cover-bottom-item { text-align: right; }
+.pdf-cover-bottom-item:first-child { text-align: right; }
+.pdf-cover-bottom-item:last-child { text-align: left; }
+.pdf-cover-bottom-label { opacity: 0.7; font-size: 8pt; margin-bottom: 4px; }
+.pdf-cover-bottom-value { font-weight: 600; }
+
+/* ===== العناوين ===== */
+.pdf-section-label {
+  font-size: 9pt;
+  color: #501e8c;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.pdf-section-title {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #2a2a3a;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d4cce6;
+}
+.pdf-section-title-en {
+  display: block;
+  font-size: 10pt;
+  color: #9090a0;
+  font-weight: 400;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ===== جدول بيانات الوثيقة ===== */
+.pdf-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.pdf-meta-table tr { border-bottom: 1px solid #ece6f5; }
+.pdf-meta-table tr:last-child { border-bottom: none; }
+.pdf-meta-table td { padding: 11px 14px; font-size: 11pt; }
+.pdf-meta-table td:first-child {
+  background: #f7f5fb;
+  color: #501e8c;
+  font-weight: 700;
+  width: 32%;
+  border-right: 3px solid #501e8c;
+}
+
+/* ===== جدول المحتويات ===== */
+.pdf-toc-list { list-style: none; padding: 0; margin: 0; }
+.pdf-toc-item {
+  display: flex;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px dotted #d4cce6;
+  font-size: 11pt;
+}
+.pdf-toc-num {
+  width: 32px;
+  height: 32px;
+  background: #501e8c;
+  color: #fff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 10pt;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+.pdf-toc-text { flex: 1; color: #2a2a3a; font-weight: 600; }
+.pdf-toc-page { color: #501e8c; font-weight: 700; font-size: 10pt; }
+
+/* ===== المنهجية ===== */
+.pdf-method-box {
+  background: #f7f5fb;
+  border-right: 4px solid #501e8c;
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+.pdf-method-box h4 {
+  font-size: 11pt;
+  color: #501e8c;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.pdf-method-box p { font-size: 10.5pt; line-height: 1.7; color: #2a2a3a; }
+.pdf-likert-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+.pdf-likert-cell {
+  text-align: center;
+  padding: 12px 6px;
+  border-radius: 4px;
+  border: 1px solid #d4cce6;
+  font-size: 9pt;
+}
+.pdf-likert-cell.s1 { background: #fae6e6; border-color: #e9b8b8; color: #a02020; }
+.pdf-likert-cell.s2 { background: #fff3e0; border-color: #ffd9a0; color: #b36b00; }
+.pdf-likert-cell.s3 { background: #fff8d9; border-color: #f0e090; color: #806000; }
+.pdf-likert-cell.s4 { background: #eaf6df; border-color: #c8e6a8; color: #4a7a1f; }
+.pdf-likert-cell.s5 { background: #e6f7ee; border-color: #b4e3c8; color: #1a7a4e; }
+.pdf-likert-num { font-size: 14pt; font-weight: 700; margin-bottom: 4px; }
+.pdf-likert-label { font-weight: 600; }
+
+/* ===== قائمة المصطلحات ===== */
+.pdf-glossary-item {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #ece6f5;
+  border-radius: 4px;
+  page-break-inside: avoid;
+}
+.pdf-glossary-term {
+  font-size: 11pt;
+  color: #501e8c;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pdf-glossary-term-en {
+  font-size: 9pt;
+  color: #0a6eaa;
+  margin-right: 8px;
+  font-style: italic;
+  font-weight: 600;
+}
+.pdf-glossary-def {
+  font-size: 10.5pt;
+  color: #2a2a3a;
+  line-height: 1.7;
+}
+
+/* ===== لوحة المؤشرات ===== */
+.pdf-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.pdf-kpi-card {
+  background: linear-gradient(135deg, #f0ebf8, #e6f3fa);
+  border: 1px solid #d4cce6;
+  border-radius: 6px;
+  padding: 16px 12px;
+  text-align: center;
+}
+.pdf-kpi-num {
+  font-size: 24pt;
+  font-weight: 700;
+  color: #501e8c;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.pdf-kpi-lbl { font-size: 9pt; color: #6a6a7a; font-weight: 600; }
+
+/* الرسم البياني الأفقي للمحاور */
+.pdf-chart {
+  background: #fff;
+  border: 1px solid #ece6f5;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.pdf-chart-title {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #2a2a3a;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ece6f5;
+}
+.pdf-chart-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-size: 10pt;
+}
+.pdf-chart-label {
+  width: 33%;
+  color: #2a2a3a;
+  font-weight: 600;
+  text-align: right;
+}
+.pdf-chart-bar-wrap {
+  flex: 1;
+  position: relative;
+  height: 22px;
+  background: #f0ebf8;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.pdf-chart-bar {
+  height: 100%;
+  border-radius: 3px;
+  position: relative;
+}
+.pdf-chart-baseline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-right: 1.5px dashed #501e8c;
+  z-index: 2;
+}
+.pdf-chart-score {
+  width: 50px;
+  font-weight: 700;
+  text-align: left;
+  font-size: 10pt;
+}
+.pdf-chart-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #ece6f5;
+  font-size: 8.5pt;
+  color: #6a6a7a;
+}
+.pdf-chart-legend-item { display: flex; align-items: center; gap: 5px; }
+.pdf-chart-legend-dot {
+  width: 11px; height: 11px; border-radius: 2px;
+}
+
+/* ===== محتوى التقرير الذكي ===== */
+.pdf-content {
+  font-size: 11pt;
+  line-height: 1.85;
+}
+.pdf-content h3 {
+  font-size: 13pt;
+  color: #501e8c;
+  font-weight: 700;
+  margin: 16px 0 10px 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #ece6f5;
+  page-break-after: avoid;
+}
+.pdf-content h3:first-child { margin-top: 0; }
+.pdf-content h4 {
+  font-size: 11.5pt;
+  color: #3a1464;
+  font-weight: 700;
+  margin: 14px 0 7px 0;
+  page-break-after: avoid;
+}
+.pdf-content p {
+  font-size: 11pt;
+  margin-bottom: 9px;
+  text-align: justify;
+  line-height: 1.85;
+}
+.pdf-content ul {
+  margin: 6px 0 12px 0;
+  padding-right: 22px;
+}
+.pdf-content li {
+  font-size: 11pt;
+  margin-bottom: 5px;
+  line-height: 1.75;
+  page-break-inside: avoid;
+}
+
+/* بطاقة الملخص التنفيذي */
+.pdf-exec-box {
+  background: linear-gradient(135deg, #f0ebf8, #e6f3fa);
+  border-right: 5px solid #501e8c;
+  border-radius: 6px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  page-break-inside: avoid;
+}
+.pdf-exec-lbl {
+  font-size: 9pt;
+  color: #501e8c;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.pdf-exec-txt {
+  font-size: 11.5pt;
+  color: #2a2a3a;
+  line-height: 1.95;
+}
+.pdf-exec-txt p { margin-bottom: 8px; font-size: 11.5pt; }
+
+/* صفحة الخاتمة */
+.pdf-closing {
+  text-align: center;
+  padding: 40px 30px;
+}
+.pdf-closing-icon { font-size: 38pt; margin-bottom: 20px; }
+.pdf-closing-title { font-size: 18pt; color: #501e8c; font-weight: 700; margin-bottom: 14px; }
+.pdf-closing-text { font-size: 11pt; line-height: 1.9; color: #2a2a3a; max-width: 500px; margin: 0 auto 24px; }
+.pdf-closing-stamp {
+  display: inline-block;
+  border: 2px solid #501e8c;
+  padding: 18px 32px;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+.pdf-closing-stamp-lbl { font-size: 9pt; color: #6a6a7a; margin-bottom: 6px; }
+.pdf-closing-stamp-val { font-size: 12pt; color: #501e8c; font-weight: 700; }
+
+/* قواعد الطباعة */
+@media print {
+  body * { visibility: hidden; }
+  #pdf-report-container, #pdf-report-container * { visibility: visible; }
+  #pdf-report-container { position: absolute !important; left: 0 !important; top: 0 !important; }
+  .pdf-page { page-break-after: always; }
+  .pdf-page:last-child { page-break-after: auto; }
+}
+</style>
+
+<script>
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';  // مثال: https://xxxxx.supabase.co
+const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';     // anon key فقط — لا تضع service_role هنا أبداً
+const ADMIN_PASS  = 'CHANGE_ME';  // TODO: استبدلها بـ Supabase Auth قبل أي استخدام حقيقي
+
+const LEVELS = ['موظف تنفيذي','مشرف / قائد فريق','مدير قسم / إدارة','قيادة عليا'];
+
+// --- محاور الاستبيان وأسئلتها ---
+const AXES = [
+  { id: 'communication',  name: 'التواصل والتأثير',                       levels: null },
+  { id: 'problem_solving',name: 'حل المشكلات واتخاذ القرار',              levels: null },
+  { id: 'digital',        name: 'الكفاءة الرقمية والتقنية',               levels: null },
+  { id: 'execution',      name: 'التنفيذ والمساءلة والمهارات الأساسية',   levels: null },
+  { id: 'learning',       name: 'التعلم والذكاء العاطفي',                 levels: null },
+  { id: 'leadership',     name: 'القيادة وتطوير الآخرين',                 levels: [1,2,3] },
+  { id: 'strategy',       name: 'التفكير الاستراتيجي وفهم الأعمال',       levels: [2,3] }
+];
+
+// حساب متوسط محور من rawAnswers مباشرة
+function axisAvgFromRaw(rawAnswers, axisId, responseIds) {
+  const byAxis = rawAnswers.filter(a => a.axis === axisId);
+  const filtered = responseIds
+    ? byAxis.filter(a => responseIds.includes(a.response_id))
+    : byAxis;
+  if (!filtered.length) return null;
+  const total = filtered.reduce((s,a) => s + a.score, 0);
+  return total / filtered.length;
+}
+
+function gapLabel(avg) {
+  if (avg === null) return { text: 'لا بيانات', cls: 'gap-none' };
+  if (avg >= 4.5) return { text: 'لا توجد فجوة', cls: 'gap-none' };
+  if (avg >= 3.5) return { text: 'فجوة خفيفة', cls: 'gap-light' };
+  if (avg >= 2.5) return { text: 'فجوة متوسطة', cls: 'gap-medium' };
+  return { text: 'فجوة حرجة', cls: 'gap-critical' };
+}
+
+function gapColor(avg) {
+  if (!avg) return '#9090a0';
+  if (avg >= 4.5) return '#1a7a4e';
+  if (avg >= 3.5) return '#4a7a1f';
+  if (avg >= 2.5) return '#b36b00';
+  return '#a02020';
+}
+
+// ===== Auth =====
+function doLogin() {
+  const pw = document.getElementById('pw-input').value;
+  if (pw === ADMIN_PASS) {
+    sessionStorage.setItem('eox_tna_admin', '1');
+    document.getElementById('screen-login').style.display = 'none';
+    document.getElementById('screen-dashboard').style.display = 'block';
+    loadCampaigns();
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('eox_tna_admin');
+  location.reload();
+}
+
+// ===== Tabs =====
+function switchTab(tab) {
+  document.getElementById('tab-camps').style.display = tab === 'camps' ? 'block' : 'none';
+  document.getElementById('tab-results').style.display = tab === 'results' ? 'block' : 'none';
+  document.getElementById('tab-btn-camps').classList.toggle('active', tab === 'camps');
+  document.getElementById('tab-btn-results').classList.toggle('active', tab === 'results');
+  if (tab === 'results') populateResultSelect();
+}
+
+// ===== Supabase helpers =====
+async function sbGet(table, params) {
+  const base = `${SUPABASE_URL}/rest/v1/${table}`;
+  const parts = Object.entries(params||{}).map(([k,v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
+  const url = parts.length ? `${base}?${parts.join("&")}` : base;
+  const r = await fetch(url, { headers: {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    'Range-Unit': 'items',
+    'Range': '0-4999',
+    Prefer: 'count=none'
+  }});
+  return r.json();
+}
+
+// جلب جميع الإجابات بدون حد
+async function sbGetAll(table, params) {
+  const base = `${SUPABASE_URL}/rest/v1/${table}`;
+  const parts = Object.entries(params||{}).map(([k,v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
+  const url = parts.length ? `${base}?${parts.join("&")}` : base;
+  let all = [];
+  let offset = 0;
+  const pageSize = 1000;
+  while (true) {
+    const pageUrl = `${url}&limit=${pageSize}&offset=${offset}`;
+    const r = await fetch(pageUrl, { headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      Prefer: 'count=none'
+    }});
+    const data = await r.json();
+    if (!data || !data.length) break;
+    all = all.concat(data);
+    if (data.length < pageSize) break;
+    offset += pageSize;
+  }
+  return all;
+}
+
+async function sbPost(table, body) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+    body: JSON.stringify(body)
+  });
+}
+
+async function sbPatch(table, id, body) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body)
+  });
+}
+
+async function sbDelete(table, id) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`, {
+    method: 'DELETE',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+  });
+}
+
+// ===== تحميل الحملات =====
+let campaigns = [];
+async function loadCampaigns() {
+  campaigns = await sbGet('tna_campaigns', { order: 'created_at.desc' });
+  renderCampaigns();
+}
+
+function renderCampaigns() {
+  const el = document.getElementById('camps-list');
+  if (!campaigns.length) {
+    el.innerHTML = '<div class="empty-state"><div style="font-size:36px">📋</div><p>لا توجد حملات بعد. أنشئ أول حملة لبدء العمل.</p></div>';
+    return;
+  }
+  el.innerHTML = campaigns.map(c => {
+    const link = `${location.origin}/?code=${c.access_code}`;
+    return `
+    <div class="campaign-card">
+      <div class="c-top">
+        <div>
+          <div class="c-name">${c.campaign_name}</div>
+          <div class="c-company">${c.company_name}</div>
+          <div class="c-meta">
+            <span class="c-badge ${c.is_active ? 'active' : 'closed'}">${c.is_active ? 'نشطة' : 'مغلقة'}</span>
+            <span>${c.sector}</span>
+            <span>${c.total_employees} موظف</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--sru-text-muted);white-space:nowrap">${new Date(c.created_at).toLocaleDateString('ar-SA')}</div>
+      </div>
+      <div class="survey-link-box">
+        <span>${link}</span>
+        <button class="btn-copy" onclick="copyLink('${link}', this)">نسخ</button>
+      </div>
+      <div class="c-actions">
+        <button class="btn-icon" onclick="openEditModal('${c.id}')">تعديل</button>
+        <button class="btn-icon" onclick="switchTab('results');setTimeout(()=>{document.getElementById('result-select').value='${c.id}';loadResults('${c.id}');},100)">عرض النتائج</button>
+        <button class="btn-icon" onclick="toggleActive('${c.id}', ${c.is_active})">${c.is_active ? 'إغلاق الحملة' : 'إعادة الفتح'}</button>
+        <button class="btn-icon btn-danger" onclick="deleteCampaign('${c.id}', '${c.campaign_name}')">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function copyLink(link, btn) {
+  navigator.clipboard.writeText(link).then(() => {
+    btn.textContent = 'تم النسخ ✓';
+    setTimeout(() => btn.textContent = 'نسخ', 2000);
+  });
+}
+
+async function toggleActive(id, current) {
+  await sbPatch('tna_campaigns', id, { is_active: !current });
+  loadCampaigns();
+}
+
+async function deleteCampaign(id, name) {
+  if (!confirm(`هل أنت متأكد من حذف حملة "${name}"؟ سيتم حذف جميع البيانات المرتبطة بها.`)) return;
+  await sbDelete('tna_campaigns', id);
+  loadCampaigns();
+}
+
+// ===== Tags input =====
+const deptTags = [], titleTags = [];
+let editingId = null;
+
+function handleTagInput(e, type) {
+  const input = e.target;
+  const arr = type === 'dept' ? deptTags : titleTags;
+  const wrap = document.getElementById(type === 'dept' ? 'dept-tags-wrap' : 'title-tags-wrap');
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = input.value.trim().replace(/,/g,'');
+    if (val && !arr.includes(val)) {
+      arr.push(val);
+      const tag = document.createElement('div');
+      tag.className = 'tag';
+      tag.innerHTML = `${val} <span class="tag-x" onclick="removeTag('${type}','${val}',this)">×</span>`;
+      wrap.insertBefore(tag, input);
+    }
+    input.value = '';
+  } else if (e.key === 'Backspace' && !input.value && arr.length) {
+    const last = arr.pop();
+    wrap.querySelectorAll('.tag').forEach(t => { if(t.textContent.trim().replace('×','').trim() === last) t.remove(); });
+  }
+}
+
+function removeTag(type, val, el) {
+  const arr = type === 'dept' ? deptTags : titleTags;
+  const i = arr.indexOf(val);
+  if (i > -1) arr.splice(i, 1);
+  el.closest('.tag').remove();
+}
+
+// ===== Modal =====
+function openModal() {
+  editingId = null;
+  deptTags.length = 0; titleTags.length = 0;
+  document.getElementById('dept-tags-wrap').querySelectorAll('.tag').forEach(t => t.remove());
+  document.getElementById('title-tags-wrap').querySelectorAll('.tag').forEach(t => t.remove());
+  ['f-company','f-name','f-code','f-total'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-sector').value = '';
+  document.getElementById('f-goal').value = '';
+  document.getElementById('f-code').disabled = false;
+  document.getElementById('f-sector').disabled = false;
+  document.getElementById('modal-title').textContent = 'إنشاء حملة جديدة';
+  document.getElementById('modal-sub').textContent = 'بيانات الجهة الموجّه إليها الاستبيان';
+  document.getElementById('btn-save').textContent = 'حفظ وإنشاء الرابط';
+  document.getElementById('form-err').style.display = 'none';
+  document.getElementById('modal-new').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-new').classList.remove('open');
+  editingId = null;
+}
+
+function openEditModal(id) {
+  const c = campaigns.find(x => x.id === id);
+  if (!c) return;
+  editingId = id;
+
+  // تعبئة الحقول
+  document.getElementById('f-company').value = c.company_name;
+  document.getElementById('f-name').value = c.campaign_name;
+  document.getElementById('f-code').value = c.access_code;
+  document.getElementById('f-code').disabled = true;
+  document.getElementById('f-total').value = c.total_employees;
+  document.getElementById('f-sector').value = c.sector;
+  document.getElementById('f-sector').disabled = true;
+  document.getElementById('f-goal').value = c.campaign_goal;
+
+  // تعبئة الأقسام
+  deptTags.length = 0;
+  document.getElementById('dept-tags-wrap').querySelectorAll('.tag').forEach(t => t.remove());
+  (c.departments||[]).forEach(d => {
+    deptTags.push(d);
+    const wrap = document.getElementById('dept-tags-wrap');
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerHTML = d + ` <span class="tag-x" onclick="removeTag('dept','${d}',this)">×</span>`;
+    wrap.insertBefore(tag, document.getElementById('dept-input'));
+  });
+
+  // تعبئة المسميات
+  titleTags.length = 0;
+  document.getElementById('title-tags-wrap').querySelectorAll('.tag').forEach(t => t.remove());
+  (c.job_titles||[]).forEach(t => {
+    titleTags.push(t);
+    const wrap = document.getElementById('title-tags-wrap');
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerHTML = t + ` <span class="tag-x" onclick="removeTag('title','${t}',this)">×</span>`;
+    wrap.insertBefore(tag, document.getElementById('title-input'));
+  });
+
+  document.getElementById('modal-title').textContent = 'تعديل بيانات الحملة';
+  document.getElementById('modal-sub').textContent = 'يمكنك تعديل البيانات أدناه — رمز الوصول والقطاع غير قابلَين للتعديل';
+  document.getElementById('btn-save').textContent = 'حفظ التعديلات';
+  document.getElementById('form-err').style.display = 'none';
+  document.getElementById('modal-new').classList.add('open');
+}
+
+async function saveCampaign() {
+  const company = document.getElementById('f-company').value.trim();
+  const name    = document.getElementById('f-name').value.trim();
+  const code    = document.getElementById('f-code').value.trim();
+  const total   = parseInt(document.getElementById('f-total').value);
+  const sector  = document.getElementById('f-sector').value;
+  const goal    = document.getElementById('f-goal').value;
+  const errEl   = document.getElementById('form-err');
+
+  if (!company || !name || !code || !total || !sector || !goal || !deptTags.length || !titleTags.length) {
+    errEl.textContent = 'يرجى تعبئة جميع الحقول المطلوبة وإضافة قسم واحد على الأقل ومسمى وظيفي واحد.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById('btn-save');
+  btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+
+  const payload = {
+    company_name: company,
+    campaign_name: name,
+    access_code: code,
+    sector: sector,
+    campaign_goal: goal,
+    departments: deptTags,
+    job_titles: titleTags,
+    job_levels: LEVELS,
+    total_employees: total,
+    is_active: true
+  };
+
+  let res;
+  if (editingId) {
+    // وضع التعديل — PATCH
+    const editPayload = {
+      company_name: company,
+      campaign_name: name,
+      campaign_goal: goal,
+      departments: deptTags,
+      job_titles: titleTags,
+      total_employees: total
+    };
+    res = await sbPatch('tna_campaigns', editingId, editPayload);
+    btn.disabled = false; btn.textContent = 'حفظ التعديلات';
+    if (res.ok || res.status === 204) {
+      document.getElementById('f-code').disabled = false;
+      document.getElementById('f-sector').disabled = false;
+      closeModal(); loadCampaigns();
+    } else {
+      errEl.textContent = 'حدث خطأ أثناء الحفظ.'; errEl.style.display = 'block';
+    }
+  } else {
+    // وضع الإنشاء — POST
+    res = await sbPost('tna_campaigns', payload);
+    btn.disabled = false; btn.textContent = 'حفظ وإنشاء الرابط';
+    if (res.ok || res.status === 201) {
+      closeModal(); loadCampaigns();
+    } else {
+      const err = await res.json();
+      errEl.textContent = err.message || 'حدث خطأ أثناء الحفظ. تأكد من أن رمز الوصول غير مكرر.';
+      errEl.style.display = 'block';
+    }
+  }
+}
+
+// ===== النتائج =====
+async function populateResultSelect() {
+  const sel = document.getElementById('result-select');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— اختر حملة —</option>';
+  campaigns.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id; o.textContent = `${c.company_name} — ${c.campaign_name}`;
+    sel.appendChild(o);
+  });
+  if (cur) { sel.value = cur; }
+}
+
+async function loadResults(campId) {
+  if (!campId) { document.getElementById('results-area').innerHTML = ''; return; }
+  const area = document.getElementById('results-area');
+  area.innerHTML = '<div style="color:var(--sru-text-soft);padding:20px 0">جاري التحميل...</div>';
+
+  const camp = campaigns.find(c => c.id === campId);
+
+  // جلب الاستجابات
+  const responses = await sbGet('tna_responses', { campaign_id: `eq.${campId}`, order: 'submitted_at.desc' });
+  const allResp = responses || [];
+  const total = allResp.length;
+  const rate  = camp.total_employees > 0 ? Math.round(total / camp.total_employees * 100) : 0;
+
+  // جلب الإجابات الخام مباشرة بعمود axis
+  let rawAnswers = [];
+  if (total > 0) {
+    rawAnswers = await sbGetAll('tna_answers', { campaign_id: `eq.${campId}` });
+    rawAnswers = rawAnswers || [];
+  }
+
+  // خريطة response_id -> job_level لاستخدامها في التصفية
+  const respLevelMap = {};
+  allResp.forEach(r => { respLevelMap[r.id] = r.job_level; });
+
+  // إحصاءات حسب المستوى
+  const levelCounts = {};
+  LEVELS.forEach(l => levelCounts[l] = 0);
+  allResp.forEach(r => { if (levelCounts[r.job_level] !== undefined) levelCounts[r.job_level]++; });
+
+  // إحصاءات حسب القسم
+  const deptMap = {};
+  allResp.forEach(r => {
+    if (!deptMap[r.department]) deptMap[r.department] = [];
+    deptMap[r.department].push(r.id);
+  });
+
+  // دالة مساعدة: متوسط محور لمجموعة response_ids
+  function axisAvgFor(axisId, rIds) {
+    return axisAvgFromRaw(rawAnswers, axisId, rIds);
+  }
+
+  // محاور - تحسب من rawAnswers مباشرة
+  const axisResults = AXES.map(ax => {
+    const eligibleIds = ax.levels
+      ? allResp.filter(r => ax.levels.includes(LEVELS.indexOf(r.job_level))).map(r => r.id)
+      : allResp.map(r => r.id);
+    const avg = axisAvgFor(ax.id, eligibleIds);
+    const gap = gapLabel(avg);
+
+    const byLevel = LEVELS.map((lv, li) => {
+      if (ax.levels && !ax.levels.includes(li)) return null;
+      const lvIds = allResp.filter(r => r.job_level === lv).map(r => r.id);
+      return { lv, avg: axisAvgFor(ax.id, lvIds) };
+    }).filter(Boolean);
+
+    return { ...ax, avg, gap, byLevel };
+  });
+
+  // الإجابات المفتوحة
+  const openAnswers = allResp.map(r => r.open_answer).filter(Boolean);
+
+  // متوسط حسب القسم (المحاور الخمسة الأولى فقط)
+  const deptSummary = Object.entries(deptMap).map(([dept, rIds]) => {
+    const scores = AXES.slice(0,5).map(ax => axisAvgFor(ax.id, rIds)).filter(v => v !== null);
+    const avg = scores.length ? scores.reduce((a,b)=>a+b,0)/scores.length : null;
+    return { dept, count: rIds.length, avg };
+  }).sort((a,b) => (a.avg||99) - (b.avg||99));
+
+  area.innerHTML = `
+    <!-- إحصاءات عامة -->
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-lbl">إجمالي المستجيبين</div></div>
+      <div class="stat-card"><div class="stat-num">${rate}%</div><div class="stat-lbl">معدل المشاركة</div></div>
+      <div class="stat-card"><div class="stat-num">${camp.total_employees}</div><div class="stat-lbl">إجمالي الموظفين</div></div>
+      <div class="stat-card"><div class="stat-num">${Object.keys(deptMap).length}</div><div class="stat-lbl">أقسام شاركت</div></div>
+    </div>
+
+    <!-- توزيع المستجيبين حسب المستوى -->
+    <div class="box">
+      <div class="box-title">توزيع المستجيبين حسب المستوى الوظيفي</div>
+      ${LEVELS.map(l => {
+        const cnt = levelCounts[l] || 0;
+        const pct = total > 0 ? Math.round(cnt/total*100) : 0;
+        return `
+        <div class="dept-row">
+          <div class="dept-name">${l}</div>
+          <div class="dept-bar-wrap">
+            <div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:var(--sru-purple)"></div></div>
+          </div>
+          <div class="dept-score" style="color:var(--sru-purple)">${cnt}</div>
+          <div style="font-size:12px;color:var(--sru-text-muted);width:36px">${pct}%</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- تحليل المحاور -->
+    <div class="box">
+      <div class="box-title">تحليل الفجوات حسب المحاور</div>
+      ${total === 0 ? '<p style="color:var(--sru-text-muted);font-size:14px">لا توجد استجابات بعد.</p>' : axisResults.map(ax => `
+        <div class="axis-row">
+          <div class="axis-header">
+            <div class="axis-name">${ax.name}</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="gap-badge ${ax.gap.cls}">${ax.gap.text}</span>
+              <span class="axis-score" style="color:${gapColor(ax.avg)}">${ax.avg ? ax.avg.toFixed(2) : '—'}</span>
+            </div>
+          </div>
+          <div class="prog-bg"><div class="prog-fill" style="width:${ax.avg ? ax.avg/5*100 : 0}%;background:${gapColor(ax.avg)}"></div></div>
+          ${ax.byLevel.length > 1 ? `
+          <div class="level-breakdown">
+            ${ax.byLevel.map(bl => `
+              <div class="level-cell">
+                <div class="level-cell-name">${bl.lv}</div>
+                <div class="level-cell-score" style="color:${gapColor(bl.avg)}">${bl.avg ? bl.avg.toFixed(2) : '—'}</div>
+              </div>`).join('')}
+          </div>` : ''}
+        </div>`).join('')}
+    </div>
+
+    <!-- تحليل حسب الأقسام -->
+    ${deptSummary.length > 0 ? `
+    <div class="box">
+      <div class="box-title">متوسط الكفاءات حسب القسم</div>
+      ${deptSummary.map(d => `
+        <div class="dept-row">
+          <div class="dept-name">${d.dept}</div>
+          <div class="dept-bar-wrap">
+            <div class="prog-bg"><div class="prog-fill" style="width:${d.avg ? d.avg/5*100 : 0}%;background:${gapColor(d.avg)}"></div></div>
+          </div>
+          <div class="dept-score" style="color:${gapColor(d.avg)}">${d.avg ? d.avg.toFixed(2) : '—'}</div>
+          <div style="font-size:12px;color:var(--sru-text-muted);width:36px">${d.count} م</div>
+        </div>`).join('')}
+    </div>` : ''}
+
+    <!-- الإجابات المفتوحة -->
+    ${openAnswers.length > 0 ? `
+    <div class="box">
+      <div class="box-title">التحديات والفجوات التي ذكرها الموظفون (${openAnswers.length})</div>
+      ${openAnswers.slice(0,10).map(a => `<div class="feedback-item">${a}</div>`).join('')}
+      ${openAnswers.length > 10 ? `<div style="font-size:13px;color:var(--sru-text-muted);margin-top:8px">و${openAnswers.length - 10} إجابة أخرى...</div>` : ''}
+    </div>` : ''}
+
+    <!-- تقرير الذكاء الاصطناعي -->
+    <button class="ai-btn" id="ai-gen-btn" onclick="generateAI('${campId}')" ${total === 0 ? 'disabled' : ''}>
+      ${total === 0 ? 'لا توجد استجابات كافية لتوليد التقرير' : '✦ توليد التقرير التدريبي بالذكاء الاصطناعي'}
+    </button>
+    <div class="ai-box" id="ai-box">
+      <div class="ai-tabs" style="justify-content:space-between;align-items:center;">
+        <div style="display:flex;overflow-x:auto;">
+          <button class="ai-tab active" onclick="switchAI(0)">الملخص التنفيذي</button>
+          <button class="ai-tab" onclick="switchAI(1)">تحليل الفجوات</button>
+          <button class="ai-tab" onclick="switchAI(2)">المسارات التدريبية</button>
+          <button class="ai-tab" onclick="switchAI(3)">العناوين التدريبية</button>
+          <button class="ai-tab" onclick="switchAI(4)">التوصيات</button>
+        </div>
+        <button class="ai-copy-btn" onclick="copyActivePanel(this)">نسخ النص</button>
+      </div>
+      <div class="ai-panel active" id="aip0"></div>
+      <div class="ai-panel" id="aip1"></div>
+      <div class="ai-panel" id="aip2"></div>
+      <div class="ai-panel" id="aip3"></div>
+      <div class="ai-panel" id="aip4"></div>
+    </div>
+
+    <!-- زر فتح التقرير النهائي -->
+    <button class="final-report-btn" id="final-report-btn" onclick="openFinalReport('${campId}', this)">
+      <div class="frb-icon">📄</div>
+      <div class="frb-text">
+        <div class="frb-title">فتح التقرير النهائي للعرض والطباعة</div>
+        <div class="frb-sub">وثيقة احترافية كاملة من ١٢ قسماً جاهزة للعرض على القيادة</div>
+      </div>
+      <div class="frb-arrow">←</div>
+    </button>
+  `;
+
+  // تحقق من تقرير محفوظ
+  checkSavedReport(campId, camp, axisResults, deptSummary, openAnswers, total);
+}
+
+// ===== معالجة HTML الذكي لتحسين العرض البصري =====
+function enhanceAiHtml(html) {
+  if (!html || typeof html !== 'string') return html;
+  
+  let out = html;
+  
+  // 1. معالجة "متوسط الدرجة: X.XX" و "الفجوة: نوع" و "المستوى: نص" داخل النصوص
+  // تحويلها إلى شارات بصرية (chips/badges)
+  
+  // الفجوة الحرجة
+  out = out.replace(
+    /\b(الفجوة)\s*:?\s*(حرجة|عالية)/g,
+    '<span class="ai-chip ai-chip-critical">⚠ فجوة $2</span>'
+  );
+  // الفجوة المتوسطة
+  out = out.replace(
+    /\b(الفجوة)\s*:?\s*(متوسطة)/g,
+    '<span class="ai-chip ai-chip-medium">◐ فجوة $2</span>'
+  );
+  // الفجوة الخفيفة
+  out = out.replace(
+    /\b(الفجوة)\s*:?\s*(خفيفة)/g,
+    '<span class="ai-chip ai-chip-light">○ فجوة $2</span>'
+  );
+  // لا توجد فجوة
+  out = out.replace(
+    /\b(لا توجد فجوة|لا فجوة)\b/g,
+    '<span class="ai-chip ai-chip-none">✓ لا فجوة</span>'
+  );
+  
+  // 2. الأولويات
+  out = out.replace(
+    /\b(الأولوية)\s*:?\s*(عاجل|عاجلة)/g,
+    '<span class="ai-chip ai-chip-urgent">🔴 أولوية عاجلة</span>'
+  );
+  out = out.replace(
+    /\b(الأولوية)\s*:?\s*(موصى به|موصى بها|متوسطة)/g,
+    '<span class="ai-chip ai-chip-recommended">🟡 موصى به</span>'
+  );
+  out = out.replace(
+    /\b(الأولوية)\s*:?\s*(اختياري|اختيارية|منخفضة)/g,
+    '<span class="ai-chip ai-chip-optional">⚪ اختياري</span>'
+  );
+  
+  // 3. متوسط الدرجة بشكل أنيق
+  out = out.replace(
+    /\b(متوسط الدرجة|المتوسط|الدرجة)\s*:?\s*(\d+\.\d+|\d+)/g,
+    '<span class="ai-score-badge">$1: <strong>$2</strong></span>'
+  );
+  
+  // 4. المستوى المستهدف كـ chip
+  out = out.replace(
+    /\b(المستوى المستهدف|المستوى)\s*:\s*([^<\n،.]{2,60}?)(\s*[|]|\s*<|\s*\n|\s*\.|\s*،|$)/g,
+    '<span class="ai-level-chip">👥 $2</span>$3'
+  );
+  
+  // 5. المدة كـ chip
+  out = out.replace(
+    /\b(المدة|مدة التدريب)\s*:?\s*(\d+\s*(?:ساعة|ساعات|يوم|أيام|أسبوع|أسابيع|شهر|أشهر))/g,
+    '<span class="ai-duration-chip">⏱ $2</span>'
+  );
+  
+  // 6. أسلوب التدريب
+  out = out.replace(
+    /\b(أسلوب التدريب|الأسلوب)\s*:?\s*(حضوري|إلكتروني|مدمج|عن بُعد)/g,
+    '<span class="ai-mode-chip">🎓 $2</span>'
+  );
+  
+  // 7. الهدف كصندوق صغير
+  out = out.replace(
+    /(<li[^>]*>)([^<]*?)(الهدف)\s*:\s*([^<]+?)(<\/li>)/g,
+    '$1$2<div class="ai-objective"><span class="ai-objective-label">الهدف</span>$4</div>$5'
+  );
+  
+  // 8. تحسين <ul> داخل القوائم: إعطاؤها شكل بطاقات
+  // نضيف صنف ai-list للقوائم في تحليل الفجوات والمسارات
+  out = out.replace(/<ul>/g, '<ul class="ai-enhanced-list">');
+  
+  // 9. تحسين <h3> بإضافة ترقيم بصري إذا بدأ برقم
+  out = out.replace(
+    /<h3[^>]*>(\s*)(\d+)[\.\-\)]\s*([^<]+)<\/h3>/g,
+    '<h3 class="ai-numbered-h3"><span class="ai-h3-num">$2</span><span class="ai-h3-text">$3</span></h3>'
+  );
+  
+  // 10. تحسين <h4> الذي يبدأ بأرقام
+  out = out.replace(
+    /<h4[^>]*>(\s*)(\d+)[\.\-\)]\s*([^<]+)<\/h4>/g,
+    '<h4 class="ai-numbered-h4"><span class="ai-h4-num">$2</span>$3</h4>'
+  );
+  
+  // 11. تحويل الفقرات التي تبدأ بـ "ملاحظة:" أو "تنبيه:" إلى تنبيهات
+  out = out.replace(
+    /<p>\s*(تنبيه|ملاحظة|تحذير)\s*:?\s*([^<]+)<\/p>/g,
+    '<div class="ai-note"><span class="ai-note-icon">💡</span><span><strong>$1:</strong> $2</span></div>'
+  );
+  
+  return out;
+}
+
+// ===== تطبيق التحسين على لوحة معينة =====
+function enhancePanel(panelId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  // لا نُحسّن إذا كان فارغاً أو يحوي ai-loading
+  const html = panel.innerHTML;
+  if (!html || html.includes('ai-loading')) return;
+  // لا نُحسّن مرتين
+  if (panel.dataset.enhanced === '1') return;
+  panel.innerHTML = enhanceAiHtml(html);
+  panel.dataset.enhanced = '1';
+}
+
+function switchAI(i) {
+  document.querySelectorAll('.ai-tab').forEach((t,j) => t.classList.toggle('active', i===j));
+  document.querySelectorAll('.ai-panel').forEach((p,j) => p.classList.toggle('active', i===j));
+}
+
+function copyActivePanel(btn) {
+  const panel = document.querySelector('.ai-panel.active');
+  if (!panel) return;
+  const text = panel.innerText || panel.textContent || '';
+  navigator.clipboard.writeText(text.trim()).then(() => {
+    btn.textContent = 'تم النسخ ✓';
+    setTimeout(() => btn.textContent = 'نسخ النص', 2000);
+  });
+}
+
+async function checkSavedReport(campId, camp, axisResults, deptSummary, openAnswers, total) {
+  const saved = await sbGet('tna_ai_reports', { campaign_id: `eq.${campId}`, order: 'generated_at.desc', limit: 1 });
+  if (saved && saved.length) {
+    const r = saved[0];
+    try {
+      const parsed = JSON.parse(r.report_content);
+      renderAIReport(parsed);
+      document.getElementById('ai-box').style.display = 'block';
+      const btn = document.getElementById('ai-gen-btn');
+      if (btn) { btn.textContent = '↺ إعادة توليد التقرير'; btn.dataset.loaded = '1'; }
+    } catch(e) {}
+  }
+}
+
+async function generateAI(campId) {
+  const btn = document.getElementById('ai-gen-btn');
+  const box = document.getElementById('ai-box');
+  btn.disabled = true; btn.textContent = 'جاري التحليل...';
+  box.style.display = 'block';
+  switchAI(0);
+
+  for (let i = 0; i < 5; i++) {
+    document.getElementById(`aip${i}`).innerHTML = '<div class="ai-loading">جاري التحليل...</div>';
+  }
+
+  const camp = campaigns.find(c => c.id === campId);
+  const responses = await sbGet('tna_responses', { campaign_id: `eq.${campId}` });
+  const allResp = responses || [];
+
+  let rawAnswers = [];
+  if (allResp.length > 0) {
+    rawAnswers = await sbGetAll('tna_answers', { campaign_id: `eq.${campId}` });
+    rawAnswers = rawAnswers || [];
+  }
+
+  const axisResults = AXES.map(ax => {
+    const eligibleIds = ax.levels
+      ? allResp.filter(r => ax.levels.includes(LEVELS.indexOf(r.job_level))).map(r => r.id)
+      : allResp.map(r => r.id);
+    const avg = axisAvgFromRaw(rawAnswers, ax.id, eligibleIds);
+    const byLevel = LEVELS.map((lv, li) => {
+      if (ax.levels && !ax.levels.includes(li)) return null;
+      const lvIds = allResp.filter(r => r.job_level === lv).map(r => r.id);
+      return { lv, avg: axisAvgFromRaw(rawAnswers, ax.id, lvIds) };
+    }).filter(Boolean);
+    return { ...ax, avg, gap: gapLabel(avg), byLevel, count: eligibleIds.length };
+  });
+
+  const openAnswers = allResp.map(r => r.open_answer).filter(Boolean).slice(0, 15);
+
+  const sampleNote = allResp.length < 10
+    ? `تنبيه: عدد المستجيبين ${allResp.length} فقط. نبّه في بداية كل قسم أن النتائج أولية ولا يمكن تعميمها.`
+    : allResp.length < 30
+    ? `ملاحظة: عدد المستجيبين ${allResp.length}، النتائج تعطي صورة أولية جيدة.`
+    : `عينة كافية: ${allResp.length} مستجيب.`;
+
+  const axisStr = axisResults.map(ax =>
+    `${ax.name}: ${ax.avg ? ax.avg.toFixed(2) : 'لا بيانات'} (${ax.gap.text})`
+  ).join(' | ');
+
+  const levelStr = LEVELS.map(lv => {
+    const lvResp = allResp.filter(r => r.job_level === lv);
+    return `${lv}: ${lvResp.length} مستجيب`;
+  }).join(' | ');
+
+  const openStr = openAnswers.length ? openAnswers.join(' / ') : 'لا توجد إجابات مفتوحة';
+
+  const sys = `أنت محلل احتياج تدريبي خبير معتمد على Competency-Based Framework وفق معايير SHRM وATD. اكتب بالعربية الفصحى المهنية. مخرجاتك HTML فقط: h3 للعناوين الرئيسية، h4 للفرعية، p للفقرات، ul/li للقوائم. لا markdown. ${sampleNote}`;
+
+  const baseCtx = `نتائج استبيان تحليل الاحتياج التدريبي.
+الجهة: ${camp.company_name}. القطاع: ${camp.sector}. الهدف: ${camp.campaign_goal}.
+المستجيبون: ${allResp.length}. التوزيع: ${levelStr}.
+نتائج المحاور: ${axisStr}.
+التحديات المذكورة: ${openStr}.`;
+
+  const reports = {};
+
+  try {
+    document.getElementById('aip0').innerHTML = '<div class="ai-loading">جاري كتابة الملخص التنفيذي...</div>';
+    reports.summary = await callClaude(sys, baseCtx + ' اكتب ملخصاً تنفيذياً لا يتجاوز 8 أسطر يلخص الوضع التدريبي للمنظمة موجهاً للقيادة العليا. اذكر أبرز نقاط القوة وأبرز الفجوات دون تفاصيل.');
+    document.getElementById('aip0').innerHTML = `<div class="exec-box"><div class="exec-lbl">الملخص التنفيذي</div><div class="exec-txt">${reports.summary}</div></div>`;
+    document.getElementById('aip0').dataset.enhanced = '0'; enhancePanel('aip0');
+  } catch(e) { reports.summary = '<p style="color:#c0392b">تعذّر التحليل</p>'; document.getElementById('aip0').innerHTML = reports.summary; }
+
+  try {
+    document.getElementById('aip1').innerHTML = '<div class="ai-loading">جاري تحليل الفجوات...</div>';
+    reports.gaps = await callClaude(sys, baseCtx + ' اكتب تحليل الفجوات لكل محور من المحاور السبعة. لكل محور: اذكر اسمه ومتوسط درجته ومستوى الفجوة والمستوى الوظيفي أو القسم الأكثر تأثراً وجملة تفسيرية واحدة تربط الفجوة بسياق القطاع. رتّبها من الأشد فجوةً للأقل.');
+    document.getElementById('aip1').innerHTML = reports.gaps;
+    document.getElementById('aip1').dataset.enhanced = '0'; enhancePanel('aip1');
+  } catch(e) { reports.gaps = '<p style="color:#c0392b">تعذّر التحليل</p>'; document.getElementById('aip1').innerHTML = reports.gaps; }
+
+  try {
+    document.getElementById('aip2').innerHTML = '<div class="ai-loading">جاري بناء المسارات...</div>';
+    reports.pathways = await callClaude(sys, baseCtx + ' اقترح مسارات تدريبية لكل مستوى وظيفي ظهرت فيه فجوات. لكل مسار: اسم المسار، المستوى المستهدف، الهدف في جملة واحدة، الأولوية (عاجل/موصى به/اختياري). رتّب المسارات حسب الأولوية.');
+    document.getElementById('aip2').innerHTML = reports.pathways;
+    document.getElementById('aip2').dataset.enhanced = '0'; enhancePanel('aip2');
+  } catch(e) { reports.pathways = '<p style="color:#c0392b">تعذّر التحليل</p>'; document.getElementById('aip2').innerHTML = reports.pathways; }
+
+  try {
+    document.getElementById('aip3').innerHTML = '<div class="ai-loading">جاري تحديد العناوين...</div>';
+    reports.titles = await callClaude(sys, baseCtx + ' لكل مسار تدريبي مقترح، اقترح من 3 إلى 5 عناوين برامج تدريبية. لكل عنوان: اسم البرنامج، وصف مختصر في سطر واحد، المدة المقترحة، أسلوب التدريب المقترح (حضوري/إلكتروني/مدمج). راعِ القطاع في اختيار العناوين.');
+    document.getElementById('aip3').innerHTML = reports.titles;
+    document.getElementById('aip3').dataset.enhanced = '0'; enhancePanel('aip3');
+  } catch(e) { reports.titles = '<p style="color:#c0392b">تعذّر التحليل</p>'; document.getElementById('aip3').innerHTML = reports.titles; }
+
+  try {
+    document.getElementById('aip4').innerHTML = '<div class="ai-loading">جاري كتابة التوصيات...</div>';
+    reports.recommendations = await callClaude(sys, baseCtx + ' اكتب ثلاث توصيات استراتيجية فقط موجهة للقيادة، مبنية على أبرز ما كشفه التحليل، مع مراعاة طبيعة القطاع. كل توصية في فقرة منفصلة بعنوان h4 واضح.');
+    document.getElementById('aip4').innerHTML = reports.recommendations;
+    document.getElementById('aip4').dataset.enhanced = '0'; enhancePanel('aip4');
+  } catch(e) { reports.recommendations = '<p style="color:#c0392b">تعذّر التحليل</p>'; document.getElementById('aip4').innerHTML = reports.recommendations; }
+
+  // حفظ في Supabase
+  await sbPost('tna_ai_reports', {
+    campaign_id: campId,
+    report_content: JSON.stringify(reports),
+    respondents_count: allResp.length
+  });
+
+  btn.disabled = false;
+  btn.textContent = '↺ إعادة توليد التقرير';
+  btn.dataset.loaded = '1';
+}
+
+function renderAIReport(r) {
+  if (r.summary) {
+    document.getElementById('aip0').innerHTML = `<div class="exec-box"><div class="exec-lbl">الملخص التنفيذي</div><div class="exec-txt">${r.summary}</div></div>`;
+    document.getElementById('aip0').dataset.enhanced = '0'; enhancePanel('aip0');
+  }
+  if (r.gaps) {
+    document.getElementById('aip1').innerHTML = r.gaps;
+    document.getElementById('aip1').dataset.enhanced = '0'; enhancePanel('aip1');
+  }
+  if (r.pathways) {
+    document.getElementById('aip2').innerHTML = r.pathways;
+    document.getElementById('aip2').dataset.enhanced = '0'; enhancePanel('aip2');
+  }
+  if (r.titles) {
+    document.getElementById('aip3').innerHTML = r.titles;
+    document.getElementById('aip3').dataset.enhanced = '0'; enhancePanel('aip3');
+  }
+  if (r.recommendations) {
+    document.getElementById('aip4').innerHTML = r.recommendations;
+    document.getElementById('aip4').dataset.enhanced = '0'; enhancePanel('aip4');
+  }
+}
+
+async function callClaude(sys, msg) {
+  const res = await fetch(SUPABASE_URL + '/functions/v1/claude-proxy', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + SUPABASE_KEY
+    },
+    body: JSON.stringify({ system: sys, message: msg })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data.text || '';
+}
+
+// ===== فتح التقرير النهائي في نافذة جديدة =====
+async function openFinalReport(campId, btn) {
+  if (!campId) {
+    alert('يرجى اختيار حملة أولاً');
+    return;
+  }
+  
+  // تحقق من وجود تقرير ذكي
+  const aip0Content = document.getElementById('aip0').innerHTML;
+  if (!aip0Content || aip0Content.includes('ai-loading') || aip0Content.trim() === '') {
+    alert('يرجى توليد التقرير الذكي أولاً قبل فتح التقرير النهائي');
+    return;
+  }
+  
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = '<div class="frb-icon">⏳</div><div class="frb-text"><div class="frb-title">جاري التحضير...</div><div class="frb-sub">يتم جمع بيانات التقرير</div></div>';
+  btn.disabled = true;
+  
+  try {
+    const camp = campaigns.find(c => c.id === campId);
+    
+    // جلب الاستجابات
+    const responses = await sbGet('tna_responses', { campaign_id: `eq.${campId}` });
+    const allResp = responses || [];
+    let rawAnswers = [];
+    if (allResp.length > 0) {
+      rawAnswers = await sbGetAll('tna_answers', { campaign_id: `eq.${campId}` });
+      rawAnswers = rawAnswers || [];
+    }
+    
+    // حساب نتائج المحاور
+    const axisResults = AXES.map(ax => {
+      const eligibleIds = ax.levels
+        ? allResp.filter(r => ax.levels.includes(LEVELS.indexOf(r.job_level))).map(r => r.id)
+        : allResp.map(r => r.id);
+      const avg = axisAvgFromRaw(rawAnswers, ax.id, eligibleIds);
+      return { ...ax, avg, gap: gapLabel(avg) };
+    });
+    
+    const total = allResp.length;
+    const rate = camp.total_employees > 0 ? Math.round(total / camp.total_employees * 100) : 0;
+    const deptSet = new Set(allResp.map(r => r.department).filter(Boolean));
+    const statsData = { total, rate, deptCount: deptSet.size };
+    
+    const openAnswers = allResp.map(r => r.open_answer).filter(Boolean);
+    
+    // جلب التقرير الذكي المحفوظ
+    const savedReports = await sbGet('tna_ai_reports', { campaign_id: `eq.${campId}`, order: 'generated_at.desc', limit: 1 });
+    let reports = {};
+    if (savedReports && savedReports.length) {
+      try {
+        reports = JSON.parse(savedReports[0].report_content);
+      } catch(e) {
+        reports = {};
+      }
+    }
+    
+    // إذا لم نجد محتوى محفوظ، نأخذ من الواجهة
+    if (!reports.summary) reports.summary = document.getElementById('aip0').querySelector('.exec-txt')?.innerHTML || document.getElementById('aip0').innerHTML;
+    if (!reports.gaps) reports.gaps = document.getElementById('aip1').innerHTML;
+    if (!reports.pathways) reports.pathways = document.getElementById('aip2').innerHTML;
+    if (!reports.titles) reports.titles = document.getElementById('aip3').innerHTML;
+    if (!reports.recommendations) reports.recommendations = document.getElementById('aip4').innerHTML;
+    
+    // فتح نافذة جديدة
+    const reportWindow = window.open('', '_blank', 'width=1280,height=800,scrollbars=yes,resizable=yes');
+    if (!reportWindow) {
+      alert('تعذّر فتح النافذة. يرجى السماح بالنوافذ المنبثقة من إعدادات المتصفح ثم المحاولة مرة أخرى.');
+      btn.innerHTML = originalHTML;
+      btn.disabled = false;
+      return;
+    }
+    
+    // بناء HTML الكامل للنافذة
+    const html = buildReportHtml(camp, axisResults, statsData, openAnswers, reports);
+    reportWindow.document.open();
+    reportWindow.document.write(html);
+    reportWindow.document.close();
+    
+    // إعادة الزر لحالته
+    setTimeout(() => {
+      btn.innerHTML = originalHTML;
+      btn.disabled = false;
+    }, 1000);
+    
+  } catch (e) {
+    console.error('Open report error:', e);
+    alert('حدث خطأ أثناء فتح التقرير: ' + e.message);
+    btn.innerHTML = originalHTML;
+    btn.disabled = false;
+  }
+}
+
+// ===== بناء HTML الكامل لصفحة التقرير في النافذة الجديدة =====
+function buildReportHtml(camp, axisResults, statsData, openAnswers, reports) {
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+  const dateStrEn = today.toISOString().split('T')[0];
+  const docNumber = `TNA-${camp.access_code || 'XX'}-${dateStrEn.replace(/-/g, '')}`;
+  const campName = camp.campaign_name || 'تحليل الاحتياج التدريبي';
+  
+  // بناء محتوى التقرير
+  const bodyContent = buildReportBody(camp, axisResults, statsData, openAnswers, reports, dateStr, docNumber, campName);
+  
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>التقرير النهائي — ${campName} | جامعة سليمان الراجحي</title>
+<style>
+:root {
+  --sru-purple: #501e8c;
+  --sru-purple-dark: #3a1464;
+  --sru-purple-light: #f0ebf8;
+  --sru-blue: #0a6eaa;
+  --sru-blue-light: #e6f3fa;
+  --sru-bg: #f7f5fb;
+  --sru-border: rgba(80,30,140,0.12);
+  --sru-text: #2a2a3a;
+  --sru-text-soft: #6a6a7a;
+  --sru-text-muted: #9090a0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  direction: rtl;
+  color: var(--sru-text);
+  background: var(--sru-bg);
+  line-height: 1.7;
+}
+
+/* ===== شريط الأدوات الثابت ===== */
+.toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--sru-purple);
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+.toolbar-left { display: flex; align-items: center; gap: 12px; }
+.toolbar-left img { height: 32px; background: #fff; padding: 3px 8px; border-radius: 4px; }
+.toolbar-title { font-size: 14px; font-weight: 700; }
+.toolbar-sub { font-size: 11px; opacity: 0.85; }
+.toolbar-actions { display: flex; gap: 8px; }
+.tb-btn {
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.tb-btn:hover { background: rgba(255,255,255,0.25); }
+.tb-btn.primary { background: #fff; color: var(--sru-purple); }
+.tb-btn.primary:hover { background: #f0ebf8; }
+
+/* ===== حاوية التقرير ===== */
+.report-container {
+  margin-top: 56px;
+  padding: 28px 24px 60px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.report-section {
+  background: #fff;
+  border: 1px solid var(--sru-border);
+  border-radius: 4px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(80,30,140,0.06);
+  overflow: hidden;
+  page-break-after: always;
+  page-break-inside: avoid;
+}
+.report-section:last-child { page-break-after: auto; }
+
+.section-head {
+  padding: 24px 32px 18px;
+  border-bottom: 1px solid var(--sru-border);
+}
+.section-label {
+  font-size: 11px;
+  color: var(--sru-purple);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sru-text);
+  margin-bottom: 4px;
+}
+.section-title-en {
+  font-size: 12px;
+  color: var(--sru-text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+.section-body { padding: 24px 32px; }
+
+/* ===== صفحة الغلاف ===== */
+.cover {
+  background: linear-gradient(135deg, var(--sru-purple) 0%, var(--sru-purple-dark) 100%);
+  color: #fff;
+  padding: 70px 50px;
+  text-align: center;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(80,30,140,0.18);
+  page-break-after: always;
+}
+.cover-logo {
+  display: inline-block;
+  background: #fff;
+  padding: 16px 32px;
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+.cover-logo img { height: 70px; }
+.cover-org { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.cover-dept { font-size: 14px; opacity: 0.9; margin-bottom: 36px; }
+.cover-line { width: 80px; height: 3px; background: #fff; margin: 24px auto; opacity: 0.6; }
+.cover-title { font-size: 32px; font-weight: 700; margin-bottom: 14px; }
+.cover-subtitle { font-size: 16px; opacity: 0.9; margin-bottom: 36px; }
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 24px;
+  margin-top: 24px;
+  font-size: 12px;
+}
+.cover-meta-label { opacity: 0.7; margin-bottom: 4px; }
+.cover-meta-value { font-weight: 600; font-size: 14px; }
+
+/* ===== جدول البيانات ===== */
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.meta-table tr { border-bottom: 1px solid var(--sru-border); }
+.meta-table tr:last-child { border-bottom: none; }
+.meta-table td { padding: 12px 16px; font-size: 14px; }
+.meta-table td:first-child {
+  background: var(--sru-purple-light);
+  color: var(--sru-purple);
+  font-weight: 700;
+  width: 30%;
+  border-right: 3px solid var(--sru-purple);
+}
+
+/* ===== جدول المحتويات ===== */
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px dotted var(--sru-border);
+}
+.toc-num {
+  width: 36px; height: 36px;
+  background: var(--sru-purple);
+  color: #fff;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  margin-left: 14px;
+  flex-shrink: 0;
+}
+.toc-text { flex: 1; font-weight: 600; }
+.toc-text-en { color: var(--sru-text-muted); font-size: 12px; font-weight: 400; margin-right: 8px; }
+.toc-page { color: var(--sru-purple); font-weight: 700; font-size: 13px; }
+
+/* ===== المنهجية ===== */
+.method-box {
+  background: var(--sru-purple-light);
+  border-right: 4px solid var(--sru-purple);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+.method-box h4 { font-size: 14px; color: var(--sru-purple); margin-bottom: 6px; font-weight: 700; }
+.method-box p { font-size: 13px; line-height: 1.8; }
+.likert-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+.likert-cell {
+  text-align: center;
+  padding: 14px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--sru-border);
+}
+.likert-cell.s1 { background: #fae6e6; border-color: #e9b8b8; color: #a02020; }
+.likert-cell.s2 { background: #fff3e0; border-color: #ffd9a0; color: #b36b00; }
+.likert-cell.s3 { background: #fff8d9; border-color: #f0e090; color: #806000; }
+.likert-cell.s4 { background: #eaf6df; border-color: #c8e6a8; color: #4a7a1f; }
+.likert-cell.s5 { background: #e6f7ee; border-color: #b4e3c8; color: #1a7a4e; }
+.likert-num { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.likert-label { font-weight: 700; font-size: 13px; }
+.likert-desc { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+
+/* ===== المصطلحات ===== */
+.glossary-item {
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  background: #fafafa;
+  border: 1px solid var(--sru-border);
+  border-radius: 4px;
+  page-break-inside: avoid;
+}
+.glossary-term { font-size: 14px; color: var(--sru-purple); font-weight: 700; margin-bottom: 4px; }
+.glossary-term-en { font-size: 12px; color: var(--sru-blue); font-style: italic; margin-right: 8px; }
+.glossary-def { font-size: 13px; line-height: 1.8; }
+
+/* ===== لوحة المؤشرات ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.kpi-card {
+  background: linear-gradient(135deg, var(--sru-purple-light), var(--sru-blue-light));
+  border: 1px solid var(--sru-border);
+  border-radius: 4px;
+  padding: 20px 14px;
+  text-align: center;
+}
+.kpi-num { font-size: 30px; font-weight: 700; color: var(--sru-purple); line-height: 1; margin-bottom: 6px; }
+.kpi-lbl { font-size: 12px; color: var(--sru-text-soft); font-weight: 600; }
+
+.chart-box {
+  background: #fff;
+  border: 1px solid var(--sru-border);
+  border-radius: 4px;
+  padding: 20px;
+}
+.chart-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--sru-border); }
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.chart-label { width: 30%; font-size: 13px; font-weight: 600; text-align: right; }
+.chart-bar-wrap {
+  flex: 1;
+  position: relative;
+  height: 24px;
+  background: var(--sru-purple-light);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.chart-bar { height: 100%; border-radius: 3px; }
+.chart-baseline {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1.5px;
+  border-right: 1.5px dashed var(--sru-purple);
+  z-index: 2;
+}
+.chart-score { width: 50px; font-weight: 700; text-align: left; font-size: 13px; }
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sru-border);
+  font-size: 11px;
+  color: var(--sru-text-soft);
+}
+.chart-legend-item { display: flex; align-items: center; gap: 6px; }
+.chart-legend-dot { width: 12px; height: 12px; border-radius: 2px; }
+
+/* ===== محتوى التقرير الذكي ===== */
+.ai-content { font-size: 14px; line-height: 1.9; }
+.ai-content h3 {
+  font-size: 17px;
+  color: var(--sru-purple);
+  font-weight: 700;
+  margin: 20px 0 12px;
+  padding: 10px 16px 10px 10px;
+  background: linear-gradient(90deg, var(--sru-purple-light) 0%, transparent 100%);
+  border-right: 4px solid var(--sru-purple);
+  border-radius: 4px;
+}
+.ai-content h3:first-child { margin-top: 0; }
+.ai-content h4 {
+  font-size: 14px;
+  color: var(--sru-purple-dark);
+  font-weight: 700;
+  margin: 16px 0 8px;
+  background: var(--sru-bg);
+  padding: 8px 14px;
+  border-radius: 4px;
+  border-right: 3px solid var(--sru-blue);
+}
+.ai-content p { margin-bottom: 10px; text-align: justify; line-height: 1.85; }
+.ai-content ul { margin: 10px 0 14px; padding-right: 24px; }
+.ai-content li { margin-bottom: 6px; }
+
+/* القوائم المحسّنة */
+.ai-content .ai-enhanced-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 12px 0 !important;
+}
+.ai-content .ai-enhanced-list li {
+  background: #fff;
+  border: 1px solid var(--sru-border);
+  border-right: 3px solid var(--sru-purple);
+  border-radius: 4px;
+  padding: 12px 16px !important;
+  margin-bottom: 10px !important;
+  list-style: none !important;
+  box-shadow: 0 1px 3px rgba(80,30,140,0.04);
+  page-break-inside: avoid;
+}
+
+/* العناوين المرقّمة */
+.ai-content .ai-numbered-h3 {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.ai-content .ai-h3-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  background: var(--sru-purple);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+.ai-content .ai-h3-text { flex: 1; }
+
+.ai-content .ai-numbered-h4 {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.ai-content .ai-h4-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background: var(--sru-blue);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  padding: 0 6px;
+}
+
+/* الشارات */
+.ai-content .ai-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin: 0 2px;
+  white-space: nowrap;
+}
+.ai-content .ai-chip-critical { background: #fae6e6; color: #a02020; border: 1px solid #e9b8b8; }
+.ai-content .ai-chip-medium { background: #fff3e0; color: #b36b00; border: 1px solid #ffd9a0; }
+.ai-content .ai-chip-light { background: #eaf6df; color: #4a7a1f; border: 1px solid #c8e6a8; }
+.ai-content .ai-chip-none { background: #e6f7ee; color: #1a7a4e; border: 1px solid #b4e3c8; }
+.ai-content .ai-chip-urgent { background: #fae6e6; color: #a02020; border: 1px solid #e9b8b8; }
+.ai-content .ai-chip-recommended { background: #fff8d9; color: #806000; border: 1px solid #f0e090; }
+.ai-content .ai-chip-optional { background: #ecedef; color: #5a5a6a; border: 1px solid #d0d0d8; }
+
+.ai-content .ai-score-badge {
+  display: inline-block;
+  background: var(--sru-purple-light);
+  color: var(--sru-purple);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin: 0 2px;
+  font-weight: 600;
+  border: 1px solid var(--sru-border);
+}
+.ai-content .ai-score-badge strong { color: var(--sru-purple-dark); font-size: 13px; }
+
+.ai-content .ai-level-chip {
+  display: inline-block;
+  background: var(--sru-blue-light);
+  color: var(--sru-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 2px;
+  border: 1px solid rgba(10,110,170,0.2);
+}
+.ai-content .ai-duration-chip {
+  display: inline-block;
+  background: #fff8d9;
+  color: #806000;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 2px;
+  border: 1px solid #f0e090;
+}
+.ai-content .ai-mode-chip {
+  display: inline-block;
+  background: var(--sru-purple-light);
+  color: var(--sru-purple);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 2px;
+  border: 1px solid rgba(80,30,140,0.18);
+}
+
+.ai-content .ai-objective {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--sru-bg);
+  border-right: 2px solid var(--sru-blue);
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ai-content .ai-objective-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sru-blue);
+  background: var(--sru-blue-light);
+  padding: 1px 8px;
+  border-radius: 10px;
+  margin-left: 6px;
+  letter-spacing: 0.5px;
+}
+
+.ai-content .ai-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff8d9;
+  border: 1px solid #f0e090;
+  border-right: 4px solid #b36b00;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ai-content .ai-note-icon { font-size: 18px; flex-shrink: 0; }
+
+.exec-box {
+  background: linear-gradient(135deg, var(--sru-purple-light), var(--sru-blue-light));
+  border-right: 5px solid var(--sru-purple);
+  border-radius: 4px;
+  padding: 24px 28px;
+}
+.exec-lbl {
+  font-size: 11px;
+  color: var(--sru-purple);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.exec-txt { font-size: 14px; line-height: 1.95; }
+.exec-txt p { font-size: 14px; margin-bottom: 10px; }
+.exec-txt strong {
+  color: var(--sru-purple);
+  background: rgba(255,255,255,0.5);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* ===== الخاتمة ===== */
+.closing { text-align: center; padding: 30px 20px; }
+.closing-icon { font-size: 42px; color: var(--sru-purple); margin-bottom: 18px; }
+.closing-title { font-size: 22px; color: var(--sru-purple); font-weight: 700; margin-bottom: 14px; }
+.closing-text { font-size: 14px; line-height: 1.95; max-width: 600px; margin: 0 auto 28px; }
+.closing-stamp {
+  display: inline-block;
+  border: 2px solid var(--sru-purple);
+  padding: 18px 36px;
+  border-radius: 4px;
+}
+.closing-stamp-lbl { font-size: 11px; color: var(--sru-text-soft); margin-bottom: 6px; }
+.closing-stamp-val { font-size: 14px; color: var(--sru-purple); font-weight: 700; }
+
+/* ===== الطباعة ===== */
+@media print {
+  .toolbar { display: none !important; }
+  body { background: #fff; }
+  .report-container { margin-top: 0; padding: 0; max-width: 100%; }
+  .report-section { box-shadow: none; border: none; margin-bottom: 0; }
+  .cover { box-shadow: none; }
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .likert-scale { grid-template-columns: repeat(2, 1fr); }
+  .cover { padding: 40px 20px; }
+  .cover-title { font-size: 22px; }
+  .toolbar { padding: 10px 14px; }
+  .toolbar-sub { display: none; }
+  .report-container { padding: 16px 12px 40px; }
+  .section-body { padding: 18px 18px; }
+  .meta-table td { padding: 10px 12px; font-size: 13px; }
+  .meta-table td:first-child { width: 35%; }
+}
+</style>
+</head>
+<body>
+
+<!-- شريط الأدوات -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <img src="https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png" alt="">
+    <div>
+      <div class="toolbar-title">التقرير النهائي</div>
+      <div class="toolbar-sub">${campName}</div>
+    </div>
+  </div>
+  <div class="toolbar-actions">
+    <button class="tb-btn primary" onclick="window.print()">🖨 طباعة / حفظ كـ PDF</button>
+    <button class="tb-btn" onclick="window.close()">✕ إغلاق</button>
+  </div>
+</div>
+
+<!-- محتوى التقرير -->
+<div class="report-container">
+  ${bodyContent}
+</div>
+
+</body>
+</html>`;
+}
+
+// ===== بناء جسم التقرير (الأقسام الـ ١٢) =====
+function buildReportBody(camp, axisResults, statsData, openAnswers, reports, dateStr, docNumber, campName) {
+  const PDF_LOGO_URL = 'https://sr.edu.sa/site/wp-content/themes/sru-wp/img/logo.png';
+  
+  let html = '';
+  
+  // ===== الغلاف =====
+  html += `
+    <div class="cover">
+      <div class="cover-logo">
+        <img src="${PDF_LOGO_URL}" alt="جامعة سليمان الراجحي">
+      </div>
+      <div class="cover-org">جامعة سليمان الراجحي</div>
+      <div class="cover-dept">إدارة التدريب والاستشارات</div>
+      <div class="cover-line"></div>
+      <div class="cover-title">تقرير تحليل الاحتياج التدريبي</div>
+      <div class="cover-subtitle">${campName}</div>
+      <div class="cover-line"></div>
+      <div class="cover-meta">
+        <div>
+          <div class="cover-meta-label">تاريخ الإصدار</div>
+          <div class="cover-meta-value">${dateStr}</div>
+        </div>
+        <div>
+          <div class="cover-meta-label">رقم الوثيقة</div>
+          <div class="cover-meta-value">${docNumber}</div>
+        </div>
+      </div>
+    </div>`;
+  
+  // ===== بيانات الوثيقة =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الأول</div>
+        <div class="section-title">بيانات الوثيقة</div>
+        <div class="section-title-en">Document Information</div>
+      </div>
+      <div class="section-body">
+        <table class="meta-table">
+          <tr><td>الجهة المصدرة</td><td>جامعة سليمان الراجحي — إدارة التدريب والاستشارات</td></tr>
+          <tr><td>اسم التقرير</td><td>تقرير تحليل الاحتياج التدريبي</td></tr>
+          <tr><td>اسم الحملة</td><td>${campName}</td></tr>
+          <tr><td>الجهة المستهدفة</td><td>${camp.company_name || '—'}</td></tr>
+          <tr><td>القطاع</td><td>${camp.sector || '—'}</td></tr>
+          <tr><td>الهدف الاستراتيجي</td><td>${camp.campaign_goal || '—'}</td></tr>
+          <tr><td>إجمالي الموظفين</td><td>${camp.total_employees || 0} موظف</td></tr>
+          <tr><td>عدد المستجيبين</td><td>${statsData.total} مستجيب</td></tr>
+          <tr><td>معدل المشاركة</td><td>${statsData.rate}%</td></tr>
+          <tr><td>عدد الأقسام المشاركة</td><td>${statsData.deptCount} قسم/إدارة</td></tr>
+          <tr><td>تاريخ الإصدار</td><td>${dateStr}</td></tr>
+          <tr><td>رقم الوثيقة</td><td style="direction:ltr;text-align:right;">${docNumber}</td></tr>
+          <tr><td>إعداد</td><td>إدارة التدريب والاستشارات — جامعة سليمان الراجحي</td></tr>
+        </table>
+      </div>
+    </div>`;
+  
+  // ===== جدول المحتويات =====
+  const tocItems = [
+    { num: 1, title: 'بيانات الوثيقة', en: 'Document Information' },
+    { num: 2, title: 'جدول المحتويات', en: 'Table of Contents' },
+    { num: 3, title: 'منهجية التحليل', en: 'Analysis Methodology' },
+    { num: 4, title: 'قائمة المصطلحات', en: 'Glossary of Terms' },
+    { num: 5, title: 'لوحة المؤشرات', en: 'Key Performance Dashboard' },
+    { num: 6, title: 'الملخص التنفيذي', en: 'Executive Summary' },
+    { num: 7, title: 'تحليل الفجوات', en: 'Gap Analysis' },
+    { num: 8, title: 'المسارات التدريبية', en: 'Training Pathways' },
+    { num: 9, title: 'العناوين التدريبية', en: 'Training Programs' },
+    { num: 10, title: 'التوصيات الاستراتيجية', en: 'Strategic Recommendations' },
+    { num: 11, title: 'الخاتمة', en: 'Closing' }
+  ];
+  
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الثاني</div>
+        <div class="section-title">جدول المحتويات</div>
+        <div class="section-title-en">Table of Contents</div>
+      </div>
+      <div class="section-body">
+        <ul class="toc-list">
+          ${tocItems.map(it => `
+            <li class="toc-item">
+              <div class="toc-num">${it.num}</div>
+              <div class="toc-text">${it.title} <span class="toc-text-en">— ${it.en}</span></div>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>`;
+  
+  // ===== منهجية التحليل =====
+  const methodology = [
+    { title: 'الإطار المرجعي', text: 'يستند هذا التقرير إلى إطار الكفاءات (Competency-Based Framework) المعتمد دولياً، ويتوافق مع معايير جمعية إدارة الموارد البشرية (SHRM) ورابطة تطوير المواهب (ATD).' },
+    { title: 'منهجية القياس', text: 'تم تصميم سبعة محاور للكفاءة شاملة لجميع جوانب الأداء المهني. خمسة محاور أساسية تنطبق على كافة المستويات، ومحوران متخصصان (القيادة والتفكير الاستراتيجي) ينطبقان على المستويات الإشرافية والقيادية وفقاً لمناسبتهما الوظيفية.' },
+    { title: 'أداة التقييم', text: 'استبيان تقييم ذاتي إلكتروني يحتوي على ٢٦ سؤالاً موزعة على المحاور السبعة. الإجابات سرية وغير مرتبطة بهوية المستجيب لضمان مصداقية النتائج.' },
+    { title: 'تفسير النتائج', text: 'تُحسب درجة كل محور كمتوسط أسئلته، ثم تُصنّف الفجوة بناءً على هذا المتوسط: أقل من 2.5 فجوة حرجة، من 2.5 إلى 3.5 فجوة متوسطة، من 3.5 إلى 4.5 فجوة خفيفة، وأعلى من 4.5 لا توجد فجوة.' }
+  ];
+  const likert = [
+    { num: 1, label: 'ضعيف جداً', desc: 'لا أمتلك هذه الكفاءة' },
+    { num: 2, label: 'ضعيف', desc: 'أحتاج تطويراً كبيراً' },
+    { num: 3, label: 'متوسط', desc: 'أحتاج تطويراً متوسطاً' },
+    { num: 4, label: 'جيد', desc: 'أؤديها بكفاءة' },
+    { num: 5, label: 'ممتاز', desc: 'أؤديها بتميز' }
+  ];
+  
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الثالث</div>
+        <div class="section-title">منهجية التحليل</div>
+        <div class="section-title-en">Analysis Methodology</div>
+      </div>
+      <div class="section-body">
+        ${methodology.map(m => `
+          <div class="method-box">
+            <h4>${m.title}</h4>
+            <p>${m.text}</p>
+          </div>
+        `).join('')}
+        <h4 style="margin-top:20px;font-size:14px;color:var(--sru-purple);font-weight:700;">مقياس التقييم المستخدم</h4>
+        <div class="likert-scale">
+          ${likert.map(l => `
+            <div class="likert-cell s${l.num}">
+              <div class="likert-num">${l.num}</div>
+              <div class="likert-label">${l.label}</div>
+              <div class="likert-desc">${l.desc}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>`;
+  
+  // ===== قائمة المصطلحات =====
+  const glossary = [
+    { term: 'تحليل الاحتياج التدريبي', en: 'Training Needs Analysis (TNA)', def: 'منهجية منظمة لتحديد الفجوة بين الكفاءات الحالية للموظفين والكفاءات المطلوبة لأداء أدوارهم بفاعلية، بهدف بناء خطط تدريبية موجّهة ومُؤثّرة.' },
+    { term: 'إطار الكفاءات', en: 'Competency Framework', def: 'منظومة منهجية تُحدّد المهارات والمعارف والسلوكيات اللازمة للأداء المتميز في كل مستوى وظيفي. يستند هذا التقرير إلى إطار يجمع بين معايير SHRM وATD.' },
+    { term: 'مقياس ليكرت', en: 'Likert Scale', def: 'مقياس تقييم متدرّج من خمس درجات يُستخدم لقياس مستوى الموافقة أو الكفاءة. يبدأ من 1 (ضعيف جداً) وينتهي عند 5 (ممتاز).' },
+    { term: 'تحليل الفجوة', en: 'Gap Analysis', def: 'منهجية لتحديد الفرق بين الأداء الحالي والأداء المستهدف. تُصنَّف الفجوات في هذا التقرير إلى أربع فئات: حرجة، متوسطة، خفيفة، وغير موجودة.' },
+    { term: 'المسار التدريبي', en: 'Training Pathway', def: 'برنامج تدريبي متكامل يستهدف بناء كفاءة محددة عبر سلسلة من الدورات والورش المترابطة، بدلاً من برامج منعزلة.' },
+    { term: 'الكفاءات المحورية', en: 'Core Competencies', def: 'الكفاءات الأساسية التي يجب أن يتمتع بها جميع الموظفين بصرف النظر عن مستواهم الوظيفي، وتشمل التواصل وحل المشكلات والكفاءة الرقمية والتنفيذ والتعلم.' },
+    { term: 'الكفاءات القيادية', en: 'Leadership Competencies', def: 'الكفاءات الخاصة بالأدوار الإشرافية والقيادية، تشمل القيادة وتطوير الآخرين والتفكير الاستراتيجي وفهم الأعمال.' },
+    { term: 'معدل المشاركة', en: 'Response Rate', def: 'النسبة المئوية للموظفين الذين أكملوا الاستبيان من إجمالي الموظفين المستهدفين. يُعدّ معدل ٥٠٪ فأعلى دلالة على عينة ممثّلة.' }
+  ];
+  
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الرابع</div>
+        <div class="section-title">قائمة المصطلحات</div>
+        <div class="section-title-en">Glossary of Terms</div>
+      </div>
+      <div class="section-body">
+        ${glossary.map(g => `
+          <div class="glossary-item">
+            <div class="glossary-term">${g.term} <span class="glossary-term-en">${g.en}</span></div>
+            <div class="glossary-def">${g.def}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  
+  // ===== لوحة المؤشرات =====
+  function chartRow(name, score) {
+    const pct = score ? (score / 5) * 100 : 0;
+    const baselinePct = (3.0 / 5) * 100;
+    let color = '#9090a0';
+    if (score >= 4.5) color = '#1a7a4e';
+    else if (score >= 3.5) color = '#4a7a1f';
+    else if (score >= 2.5) color = '#b36b00';
+    else if (score) color = '#a02020';
+    return `
+      <div class="chart-row">
+        <div class="chart-label">${name}</div>
+        <div class="chart-bar-wrap">
+          <div class="chart-bar" style="width:${pct}%;background:${color}"></div>
+          <div class="chart-baseline" style="right:${baselinePct}%"></div>
+        </div>
+        <div class="chart-score" style="color:${color}">${score ? score.toFixed(2) : '—'}</div>
+      </div>`;
+  }
+  
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الخامس</div>
+        <div class="section-title">لوحة المؤشرات</div>
+        <div class="section-title-en">Key Performance Dashboard</div>
+      </div>
+      <div class="section-body">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-num">${statsData.total}</div><div class="kpi-lbl">إجمالي المستجيبين</div></div>
+          <div class="kpi-card"><div class="kpi-num">${statsData.rate}%</div><div class="kpi-lbl">معدل المشاركة</div></div>
+          <div class="kpi-card"><div class="kpi-num">${camp.total_employees || 0}</div><div class="kpi-lbl">إجمالي الموظفين</div></div>
+          <div class="kpi-card"><div class="kpi-num">${statsData.deptCount}</div><div class="kpi-lbl">أقسام شاركت</div></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">متوسط الكفاءات حسب المحاور السبعة</div>
+          ${axisResults.map(ax => chartRow(ax.name, ax.avg)).join('')}
+          <div class="chart-legend">
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#a02020"></div><span>فجوة حرجة (أقل من 2.5)</span></div>
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#b36b00"></div><span>فجوة متوسطة (2.5–3.5)</span></div>
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#4a7a1f"></div><span>فجوة خفيفة (3.5–4.5)</span></div>
+            <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1a7a4e"></div><span>لا توجد فجوة (4.5+)</span></div>
+            <div class="chart-legend-item"><span style="border-right:1.5px dashed var(--sru-purple);height:12px;"></span><span>خط الفجوة (3.0)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  
+  // ===== الملخص التنفيذي =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم السادس</div>
+        <div class="section-title">الملخص التنفيذي</div>
+        <div class="section-title-en">Executive Summary</div>
+      </div>
+      <div class="section-body">
+        <div class="exec-box">
+          <div class="exec-lbl">للقيادة العليا</div>
+          <div class="exec-txt">${reports.summary ? enhanceAiHtml(reports.summary) : '<p>لم يُولّد بعد</p>'}</div>
+        </div>
+      </div>
+    </div>`;
+  
+  // ===== تحليل الفجوات =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم السابع</div>
+        <div class="section-title">تحليل الفجوات</div>
+        <div class="section-title-en">Gap Analysis</div>
+      </div>
+      <div class="section-body">
+        <div class="ai-content">${reports.gaps ? enhanceAiHtml(reports.gaps) : '<p>لم يُولّد بعد</p>'}</div>
+      </div>
+    </div>`;
+  
+  // ===== المسارات التدريبية =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الثامن</div>
+        <div class="section-title">المسارات التدريبية</div>
+        <div class="section-title-en">Training Pathways</div>
+      </div>
+      <div class="section-body">
+        <div class="ai-content">${reports.pathways ? enhanceAiHtml(reports.pathways) : '<p>لم يُولّد بعد</p>'}</div>
+      </div>
+    </div>`;
+  
+  // ===== العناوين التدريبية =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم التاسع</div>
+        <div class="section-title">العناوين التدريبية</div>
+        <div class="section-title-en">Training Programs</div>
+      </div>
+      <div class="section-body">
+        <div class="ai-content">${reports.titles ? enhanceAiHtml(reports.titles) : '<p>لم يُولّد بعد</p>'}</div>
+      </div>
+    </div>`;
+  
+  // ===== التوصيات =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم العاشر</div>
+        <div class="section-title">التوصيات الاستراتيجية</div>
+        <div class="section-title-en">Strategic Recommendations</div>
+      </div>
+      <div class="section-body">
+        <div class="ai-content">${reports.recommendations ? enhanceAiHtml(reports.recommendations) : '<p>لم يُولّد بعد</p>'}</div>
+      </div>
+    </div>`;
+  
+  // ===== الخاتمة =====
+  html += `
+    <div class="report-section">
+      <div class="section-head">
+        <div class="section-label">القسم الحادي عشر</div>
+        <div class="section-title">الخاتمة</div>
+        <div class="section-title-en">Closing</div>
+      </div>
+      <div class="section-body">
+        <div class="closing">
+          <div class="closing-icon">✦</div>
+          <div class="closing-title">في الختام</div>
+          <div class="closing-text">
+            يُمثّل هذا التقرير صورة تشخيصية للوضع التدريبي الراهن في ${camp.company_name || 'الجهة'}، مبنيّة على تقييم ذاتي لـ ${statsData.total} مستجيب من إجمالي ${camp.total_employees || 0} موظف.
+            النتائج والتوصيات الواردة فيه تُشكّل أساساً لبناء خطة تدريبية موجّهة ومُؤثّرة، تخدم تحقيق الأهداف الاستراتيجية للجهة وتطوير كفاءات منسوبيها.
+          </div>
+          <div class="closing-stamp">
+            <div class="closing-stamp-lbl">إعداد</div>
+            <div class="closing-stamp-val">إدارة التدريب والاستشارات</div>
+            <div style="font-size:12px;color:var(--sru-text-soft);margin-top:6px;">جامعة سليمان الراجحي</div>
+          </div>
+          <div style="margin-top:24px;font-size:11px;color:var(--sru-text-muted);direction:ltr;">${docNumber}</div>
+        </div>
+      </div>
+    </div>`;
+  
+  return html;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem('eox_tna_admin')) {
+    document.getElementById('screen-login').style.display = 'none';
+    document.getElementById('screen-dashboard').style.display = 'block';
+    loadCampaigns();
+  }
+  document.getElementById('modal-new').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+});
+</script>
+</body>
+</html>
